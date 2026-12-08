@@ -18,8 +18,8 @@
 
 <main class="prose privacy" id="main">
   <h1>Privacy statement</h1>
-  <p class="meta">Effective <time datetime="2026-12-09">December 9, 2026</time> · Version 2026-12-09 · <a href="#changes-to-this-statement">What changed</a></p>
-  <p class="lede">This statement applies to the SentySurf app (version 2.27.1 and later) on Windows, macOS and Linux, and to the website sentysurf.com. It replaces the statement dated 2026-12-08; <a href="#changes-to-this-statement">section 13</a> lists what changed. The same statement is in the app under <b>Privacy</b>.</p>
+  <p class="meta">Effective <time datetime="2026-12-10">December 10, 2026</time> · Version 2026-12-10 · <a href="#changes-to-this-statement">What changed</a></p>
+  <p class="lede">This statement applies to the SentySurf app (version 2.28.0 and later) on Windows, macOS and Linux, and to the website sentysurf.com. It replaces the statement dated 2026-12-09; <a href="#changes-to-this-statement">section 13</a> lists what changed. The same statement is in the app under <b>Privacy</b>.</p>
 
 
 
@@ -80,6 +80,8 @@
   <li>Clipboard Guard: copied text, in memory only, to see whether it is a crypto wallet address. If it catches a swap, the alert shows a shortened form of the two addresses (first 6 and last 4 characters). Nothing else you copy is saved.</li>
   <li>Safety check: files and links, only when you choose them.</li>
 </ul>
+
+<p>Protection tools, on Windows, read Microsoft Defender's status and quarantine list, and act only when you ask: scans, definition updates, restoring a file, blocking or unblocking a program's internet access (a Windows Firewall rule SentySurf names and removes itself), and recovery points (once a day when System Protection is on, which you can turn off). It also lists the programs using the internet and the addresses they're connected to, on screen only. On a Mac it reads Time Machine's status.</p>
 
 <p>SentySurf's live protection also keeps a fingerprint of its own alert log, to notice if earlier alerts are deleted or changed, and records when it stopped running and why, to restart itself and tell you if something stopped it.</p>
 
@@ -213,11 +215,17 @@
 
 <p>The browser check (<a href="/check">sentysurf.com/check</a>) runs entirely in your browser. It reads details any website can read (browser version, language, screen size and so on) and shows them to you; it does not send them anywhere, store them or set cookies. The only request it makes is for a small file listing current browser versions.</p>
 
-<p>The SentySurf Link Guard browser extension checks each page you open inside your browser, against a list of known phishing sites stored in the browser and against look-alike rules for well-known brands. The addresses you visit are never sent anywhere, to us or anyone else. About every 6 hours it downloads the latest phishing list from GitHub (<code>raw.githubusercontent.com</code>), which sees your IP address, under GitHub's privacy statement. It stores the list, its settings, a count of pages it has blocked, and the sites you chose to open anyway (only until you close the browser), all in your browser.</p>
+<p>The SentySurf Link Guard browser extension checks each page you open inside your browser, against a list of known phishing sites stored in the browser and against look-alike rules for well-known brands. The addresses you visit are never sent anywhere, to us or anyone else. About every 6 hours it downloads the latest phishing and tracker lists from GitHub (<code>raw.githubusercontent.com</code>), which sees your IP address, under GitHub's privacy statement. Tracker blocking is applied by the browser from that list; Link Guard doesn't see or record the requests it blocks. It stores the lists, its settings, a count of pages it has blocked, and the sites you chose to open anyway (only until you close the browser), all in your browser.</p>
 
 <h2 id="changes-to-this-statement">13. Changes to this statement</h2>
 
 <p>We update this statement when SentySurf's features or the law change. The effective date at the top identifies the version. Changes are listed in the app's release notes, the new statement ships with the app update, and it is published at <a href="https://sentysurf.com/privacy">sentysurf.com/privacy</a>. Earlier versions are in the public history of the sentysurf-releases repository on GitHub (<a href="https://github.com/ejimkelvin-ai/sentysurf-releases/commits/main/site/privacy.html">github.com/ejimkelvin-ai/sentysurf-releases</a>).</p>
+
+<p><b>What changed on 2026-12-10:</b></p>
+
+<ul>
+  <li>Sections 2 and 12: Protection tools (Defender scans and quarantine, internet blocking, recovery points) and Link Guard's tracker list. Nothing new leaves your computer.</li>
+</ul>
 
 <p><b>What changed on 2026-12-09:</b></p>
 
@@ -258,7 +266,7 @@
 
 <p>If you need this statement in another format, or have any question about it, email <a href="mailto:support@sentysurf.com">support@sentysurf.com</a>.</p>
 
-<p class="meta end">Effective date: <time datetime="2026-12-09">2026-12-09</time>.</p>
+<p class="meta end">Effective date: <time datetime="2026-12-10">2026-12-10</time>.</p>
 </main>
 
 <footer><div class="wrap">

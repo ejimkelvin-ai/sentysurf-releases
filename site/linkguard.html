@@ -31,15 +31,21 @@
     <li><b>Brand names in someone else's address</b>, such as <code>paypal-login.example.com</code>, when the page is
       also asking you to sign in, verify or pay.</li>
   </ul>
-  <p>When it finds one, the page doesn't open. You see a warning that names the real site and tells you how to get
+  <h3>Trackers, too</h3>
+  <p>Link Guard also blocks about 47,000 tracking domains from the open-source
+    <a href="https://easylist.to">EasyPrivacy</a> list when other sites load them. That stops many of the scripts and
+    pixels that follow you from site to site. It never blocks the site you're actually on, and you can switch it off in
+    Link Guard's menu if a page misbehaves.</p>
+  <p>When it finds a phishing site, the page doesn't open. You see a warning that names the real site and tells you how to get
     there safely. If you're sure, you can still open the page, and Link Guard leaves that site alone until you close
     the browser.</p>
 
   <h2 id="privacy">What it sends</h2>
   <p>Nothing about your browsing. The list is downloaded to your browser and every check happens there, so the sites
     you visit never leave your computer. Not to us, and not to anyone else. The only connection Link Guard makes is to
-    download the updated list from GitHub every 6 hours. It needs permission to see the addresses of pages as they
-    open, and nothing else: it can't read or change what's on them. The details are in the
+    download the updated phishing and tracker lists from GitHub every 6 hours. Tracker blocking is done by the browser
+    itself from that list, so Link Guard never sees the requests it stops. It can see the addresses of pages as they
+    open, but it can't read or change what's on them. The details are in the
     <a href="/privacy#the-website-and-browser-check">privacy statement</a>.</p>
 
   <h2 id="install">Install it</h2>
@@ -73,7 +79,7 @@
   <ul>
     <li>It can't catch every new phishing site. New ones go up all the time, and some last only hours. Look-alike
       rules catch many on the first visit, and the list catches most within a few hours of being reported.</li>
-    <li>It doesn't scan downloads or block ads and trackers.</li>
+    <li>It doesn't scan downloads or block ads. It blocks trackers, not adverts.</li>
     <li>It doesn't replace the SentySurf app. The app watches your whole computer, and Link Guard watches the sites you
       open.</li>
   </ul>

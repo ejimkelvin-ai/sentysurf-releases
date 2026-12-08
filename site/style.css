@@ -367,3 +367,4 @@ table.results .mute { color: var(--mute); }
 .prose .group-label { margin: 64px 0 -28px; font: 600 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .prose .dl-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 6px; }
 .prose .dl-row .btn { text-decoration: none; }
+table.results.plain td:first-child { font: 600 14.5px/1.5 var(--sans); white-space: normal; color: var(--ink); }

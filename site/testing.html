@@ -17,7 +17,7 @@
 
 <main class="prose wide-table">
   <h1>Detection testing</h1>
-  <p class="meta">Last run 2026-12-08 · SentySurf 2.27 · Windows</p>
+  <p class="meta">Last run 2026-12-08 · SentySurf 2.28 · Windows</p>
   <p class="lede">We ran 20 common attack techniques against SentySurf's live protection and recorded what it
     caught. It caught <b>17 of 20</b>. Every result is below, including the misses.</p>
 
@@ -58,6 +58,33 @@
     <tr><td><a href="https://attack.mitre.org/techniques/T1070/">T1070</a></td><td>Deleting a line from SentySurf&#x27;s alert history</td><td><span class="pill ok">Caught</span></td><td>SentySurf&#x27;s alert history was edited or deleted <span class="mute">(High, 21 s)</span></td></tr>
     </tbody>
   </table></div>
+
+  <h2 id="tools">Protection tools checks</h2>
+  <p>We also check that SentySurf's Protection tools do what they say on a real Windows machine (8 December 2026,
+    SentySurf 2.28).</p>
+  <div class="table-scroll"><table class="results plain">
+    <thead><tr><th scope="col">Check</th><th scope="col">What we did</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead>
+    <tbody>
+    <tr><td>Internet blocking</td><td>Blocked a test program, tried to connect, unblocked it, tried again</td><td><span class="pill ok">Passed</span></td><td>Connected before, couldn't connect while blocked, connected again after. SentySurf's firewall rule was removed.</td></tr>
+    <tr><td>Defender control</td><td>Read Defender's status and updated its definitions</td><td><span class="pill ok">Passed</span></td><td>Status read correctly; definitions updated.</td></tr>
+    <tr><td>Quarantine and restore</td><td>The harmless EICAR antivirus test file</td><td><span class="pill miss">Not tested</span></td><td>The test machine has Defender's real-time protection off and its drives excluded from scanning, so Defender didn't act on the file. This check needs a standard Windows PC with Defender's protection on.</td></tr>
+    <tr><td>Recovery points</td><td>Read recovery status</td><td><span class="pill miss">Not tested</span></td><td>The test machine runs Windows Server, which doesn't have System Restore.</td></tr>
+    <tr><td>Data folder permissions</td><td>Read the access list of SentySurf's data folder</td><td><span class="pill ok">Passed</span></td><td>Only Administrators and SYSTEM can change it, so other programs can't edit SentySurf's records.</td></tr>
+    <tr><td>Hostile input</td><td>3,000 rounds of random and malicious input fed to SentySurf's parsers</td><td><span class="pill ok">Passed</span></td><td>No crashes or errors.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="security">Security review</h2>
+  <ul>
+    <li><b>Code scanning:</b> SentySurf's code was checked with Bandit, a security scanner for Python. Nothing serious
+      was found. Every command SentySurf runs passes its values separately, not as typed text, so program and file
+      names can't be used to run commands.</li>
+    <li><b>Dependencies:</b> the libraries SentySurf is built with had no known vulnerabilities when checked with
+      pip-audit.</li>
+    <li><b>Secrets:</b> the full history of SentySurf's code was searched for passwords and keys. None were found.</li>
+    <li><b>Link Guard:</b> we tested its warning page with booby-trapped addresses: none ran code. We also checked
+      that websites can't send it commands and that its "open anyway" button only opens normal web addresses.</li>
+  </ul>
 
   <h2 id="not-tested">Not tested yet</h2>
   <ul><li><b>Office document starting a command</b> (T1204.002): no Microsoft Office on the test machine.</li><li><b>Mac password-stealer tricks</b> (T1056.002 / T1555.001): Windows test machine.</li></ul>
