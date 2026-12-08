@@ -33,3 +33,14 @@ jobs:
               --notes "Data for the SentySurf Link Guard browser extension, rebuilt every 6 hours. Not an app release. Source: Phishing.Database (MIT licence)."
           fi
           gh release upload blocklist out/phishing.bin out/phishing.json --clobber --repo "$GITHUB_REPOSITORY"
+      - name: Publish for the extension (single-commit data branch, readable by any extension without extra permissions)
+        run: |
+          mkdir -p /tmp/data && cp out/phishing.bin out/phishing.json /tmp/data/
+          cd /tmp/data
+          git init -q -b linkguard-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf 'Data for the SentySurf Link Guard browser extension, rebuilt every 6 hours by .github/workflows/blocklist.yml on main.\nSource: Phishing.Database (MIT licence).\n' > README.md
+          git add -A && git commit -q -m "Link Guard phishing list $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" linkguard-data
+
