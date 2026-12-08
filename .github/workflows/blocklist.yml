@@ -1,0 +1,35 @@
+name: Link Guard phishing list
+
+# Rebuilds the phishing list for the SentySurf Link Guard browser extension every 6 hours and publishes it as
+# the "blocklist" pre-release (pre-releases never count as the latest SentySurf release).
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blocklist
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python tools/build_blocklist.py out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view blocklist --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create blocklist --repo "$GITHUB_REPOSITORY" --prerelease --title "Link Guard phishing list" \
+              --notes "Data for the SentySurf Link Guard browser extension, rebuilt every 6 hours. Not an app release. Source: Phishing.Database (MIT licence)."
+          fi
+          gh release upload blocklist out/phishing.bin out/phishing.json --clobber --repo "$GITHUB_REPOSITORY"
