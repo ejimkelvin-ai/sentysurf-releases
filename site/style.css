@@ -342,3 +342,26 @@ table.data code { font: inherit; background: none; border: 0; padding: 0; color:
   table.data td { border: 0; padding: 4px 14px 8px; }
   table.data td::before { content: attr(data-label); display: block; color: var(--mute); font-size: 12.5px; font-weight: 600; }
 }
+
+/* detection testing */
+.prose.wide-table { max-width: 1000px; }
+table.results { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; min-width: 760px; margin: 14px 0 8px; }
+table.results th, table.results td { text-align: left; vertical-align: top; padding: 11px 12px; border-bottom: 1px solid var(--rule); color: var(--ink2); }
+table.results thead th { color: var(--mute); font-weight: 600; font-size: 13px; background: var(--bg2); }
+table.results td:first-child { white-space: nowrap; font: 400 13.5px var(--mono); }
+table.results td:first-child a { color: var(--ink2); }
+table.results .mute { color: var(--mute); }
+.pill { display: inline-block; font: 600 12.5px/1 var(--sans); padding: 5px 8px; border-radius: 4px; white-space: nowrap; }
+.pill.ok { color: var(--ok); background: rgba(52, 211, 153, .1); }
+.pill.miss { color: var(--high); background: rgba(248, 113, 113, .1); }
+.statement .proof-link { margin-top: 22px; color: var(--ink2); font-size: 17px; }
+.statement .proof-link a { color: var(--accent); font-weight: 600; }
+.statement .proof-link a::after { content: " \2192"; }
+.help-toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 32px; margin: 28px 0 8px;
+  padding: 22px 24px; border: 1px solid var(--rule2); border-radius: 8px; background: var(--bg2); }
+.help-toc h3 { margin: 6px 0 6px; font-size: 14px; color: var(--mute); font-weight: 600; }
+.help-toc ul { list-style: none; padding: 0; margin: 0 0 10px; }
+.help-toc li { margin: 4px 0; font-size: 15px; }
+.help-toc a { color: var(--ink2); text-decoration: none; }
+.help-toc a:hover { color: var(--accent); text-decoration: underline; }
+.prose .group-label { margin: 64px 0 -28px; font: 600 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }

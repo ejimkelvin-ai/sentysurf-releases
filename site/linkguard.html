@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Guard | SentySurf</title>
+<meta name="description" content="SentySurf Link Guard is a free browser extension for Chrome, Edge and Firefox that warns you before you open a known phishing site or a look-alike of a well-known brand.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=17">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/logo.png" alt="">SentySurf</a>
+  <nav class="nav-links"><a href="/#capabilities" class="hide-sm">Capabilities</a><a href="/testing" class="hide-sm">Testing</a><a href="/check">Browser check</a><a href="/help" class="hide-sm">Help</a><a href="/privacy" class="hide-sm">Privacy</a><a class="btn btn-primary btn-sm" href="/#download">Download</a></nav>
+</div></header>
+
+<main class="prose">
+  <h1>Link Guard</h1>
+  <p class="lede">A browser extension that stops you before you sign in on a fake page. It checks every site you open
+    against a list of known phishing sites and against look-alikes of banks, PayPal, Microsoft, Apple, Amazon and
+    about 60 other brands people get phished with.</p>
+
+  <h2 id="what">What it catches</h2>
+  <ul>
+    <li><b>Known phishing sites.</b> A list of about 380,000 active phishing domains, rebuilt every 6 hours from
+      <a href="https://github.com/Phishing-Database/Phishing.Database">Phishing.Database</a>.</li>
+    <li><b>Swapped letters</b>, such as <code>paypa1.com</code> or <code>rnicrosoft.com</code>, where a 1 stands in for
+      an l or "rn" for an "m".</li>
+    <li><b>Near-misses</b>, such as <code>microsfot.com</code> or <code>coinbsae.com</code>.</li>
+    <li><b>Brand names in someone else's address</b>, such as <code>paypal-login.example.com</code>, when the page is
+      also asking you to sign in, verify or pay.</li>
+  </ul>
+  <p>When it finds one, the page doesn't open. You see a warning that names the real site and tells you how to get
+    there safely. If you're sure, you can still open the page, and Link Guard leaves that site alone until you close
+    the browser.</p>
+
+  <h2 id="privacy">What it sends</h2>
+  <p>Nothing about your browsing. The list is downloaded to your browser and every check happens there, so the sites
+    you visit never leave your computer. Not to us, and not to anyone else. The only connection Link Guard makes is to
+    download the updated list from GitHub every 6 hours. It needs permission to see the addresses of pages as they
+    open, and nothing else: it can't read or change what's on them. The details are in the
+    <a href="/privacy#the-website-and-browser-check">privacy statement</a>.</p>
+
+  <h2 id="install">Install it</h2>
+  <p>Link Guard isn't in the Chrome, Edge or Firefox add-on stores yet. Until it is, you can install it by hand in
+    a couple of minutes.</p>
+  <h3>Chrome or Edge</h3>
+  <ol>
+    <li>Download <a href="https://github.com/ejimkelvin-ai/sentysurf-releases/releases/latest/download/SentySurf-LinkGuard-Chrome-Edge.zip">SentySurf-LinkGuard-Chrome-Edge.zip</a>
+      and unzip it to a folder you'll keep, such as Documents.</li>
+    <li>Open <code>chrome://extensions</code> (in Edge, <code>edge://extensions</code>) and switch on
+      <b>Developer mode</b>.</li>
+    <li>Click <b>Load unpacked</b> and choose the folder you unzipped.</li>
+  </ol>
+  <p>Chrome sometimes reminds you that an extension was installed this way. That's expected for extensions that don't come from
+    the store.</p>
+  <h3>Firefox</h3>
+  <p>Firefox only installs extensions that Mozilla has signed, so the full Firefox version will come with the Firefox Add-ons
+    listing. To try it now, download
+    <a href="https://github.com/ejimkelvin-ai/sentysurf-releases/releases/latest/download/SentySurf-LinkGuard-Firefox.zip">SentySurf-LinkGuard-Firefox.zip</a>,
+    open <code>about:debugging#/runtime/this-firefox</code>, click <b>Load Temporary Add-on</b> and choose the zip.
+    It stays until you restart Firefox.</p>
+  <p>Both downloads are listed with their SHA-256 checksums on the
+    <a href="https://github.com/ejimkelvin-ai/sentysurf-releases/releases/latest">release page</a>
+    (<a href="/help#checksum">how to check</a>).</p>
+
+  <h2 id="limits">What it doesn't do</h2>
+  <ul>
+    <li>It can't catch every new phishing site. New ones go up all the time, and some last only hours. Look-alike
+      rules catch many on the first visit, and the list catches most within a few hours of being reported.</li>
+    <li>It doesn't scan downloads or block ads and trackers.</li>
+    <li>It doesn't replace the SentySurf app. The app watches your whole computer, and Link Guard watches the sites you
+      open.</li>
+  </ul>
+  <p>Think a site was blocked by mistake, or got through? Email
+    <a href="mailto:support@sentysurf.com">support@sentysurf.com</a> with the address.</p>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="brand" href="/"><img src="/logo.png" alt="">SentySurf</a>
+    <p class="fine">Security monitoring for Windows, macOS and Linux. Built to sit next to your antivirus, not replace it.</p>
+    <p class="fine">© 2026 SentySurf</p></div>
+  <div><h4>Product</h4><ul><li><a href="/#product">Dashboard</a></li><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#family">Family</a></li><li><a href="/check">Browser check</a></li><li><a href="/linkguard">Link Guard</a></li><li><a href="/#download">Download</a></li></ul></div>
+  <div><h4>Support</h4><ul><li><a href="/help">Help</a></li><li><a href="mailto:support@sentysurf.com">support@sentysurf.com</a></li><li><a href="https://github.com/ejimkelvin-ai/sentysurf-releases/releases">All releases</a></li></ul></div>
+  <div><h4>Trust</h4><ul><li><a href="/testing">Detection testing</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/help#checksum">Verify a download</a></li></ul></div>
+</div></footer>
+</body>
+</html>

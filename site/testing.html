@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detection testing | SentySurf</title>
+<meta name="description" content="How SentySurf performed against 20 common attack techniques on Windows, mapped to MITRE ATT&amp;CK. Every result, including the misses.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=17">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/logo.png" alt="">SentySurf</a>
+  <nav class="nav-links"><a href="/#capabilities" class="hide-sm">Capabilities</a><a href="/testing" class="hide-sm">Testing</a><a href="/check">Browser check</a><a href="/help" class="hide-sm">Help</a><a href="/privacy" class="hide-sm">Privacy</a><a class="btn btn-primary btn-sm" href="/#download">Download</a></nav>
+</div></header>
+
+<main class="prose wide-table">
+  <h1>Detection testing</h1>
+  <p class="meta">Last run 2026-12-08 · SentySurf 2.27 · Windows</p>
+  <p class="lede">We ran 20 common attack techniques against SentySurf's live protection and recorded what it
+    caught. It caught <b>17 of 20</b>. Every result is below, including the misses.</p>
+
+  <h2 id="method">How we test</h2>
+  <p>The techniques come from <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a>, the public catalogue of what
+    attackers do once they're on a computer. For each one we run a harmless stand-in that leaves the same traces as the
+    real thing: the same program, the same kind of command, the same entry in Windows' logs. Nothing malicious is
+    downloaded or run. A "password dump" points at a process that doesn't exist, and a "download" fetches a public text
+    file.</p>
+  <p>Tests run on a fresh, throwaway Windows Server machine provided by GitHub, with SentySurf installed and live
+    protection running on its default settings. After the tests we wait about three minutes, then read SentySurf's alert
+    log. A test counts as caught only if SentySurf raised an alert that names what happened. The time shown is from the
+    start of the test to the alert.</p>
+
+  <h2 id="results">Results</h2>
+  <div class="table-scroll"><table class="results">
+    <thead><tr><th scope="col">ATT&amp;CK</th><th scope="col">What we did</th><th scope="col">Result</th><th scope="col">SentySurf's alert, or why it missed</th></tr></thead>
+    <tbody>
+        <tr><td><a href="https://attack.mitre.org/techniques/T1027/">T1027</a>, <a href="https://attack.mitre.org/techniques/T1059/001/">T1059.001</a></td><td>Hidden PowerShell running an encoded command</td><td><span class="pill ok">Caught</span></td><td>Hidden PowerShell is running a disguised command <span class="mute">(High, 3 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1059/001/">T1059.001</a>, <a href="https://attack.mitre.org/techniques/T1105/">T1105</a></td><td>PowerShell downloading a script and running it in memory</td><td><span class="pill ok">Caught</span></td><td>PowerShell downloaded and ran code from the internet <span class="mute">(High, 2 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1105/">T1105</a></td><td>certutil used to download a file</td><td><span class="pill ok">Caught</span></td><td>certutil was used to download a file <span class="mute">(High, 2 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1140/">T1140</a></td><td>certutil unpacking an encoded file</td><td><span class="pill miss">Missed</span></td><td>The command finished in under a fifth of a second, before SentySurf&#x27;s next look at new programs. Caught in some runs, missed in others.</td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1197/">T1197</a></td><td>bitsadmin background download</td><td><span class="pill ok">Caught</span></td><td>bitsadmin was used to download or run a file <span class="mute">(High, 5 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1218/005/">T1218.005</a></td><td>mshta running script code</td><td><span class="pill ok">Caught</span></td><td>mshta ran a script from the internet or a download folder <span class="mute">(High, 2 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1218/011/">T1218.011</a></td><td>rundll32 loading a library from Temp</td><td><span class="pill ok">Caught</span></td><td>rundll32 loaded code from a user folder or the internet <span class="mute">(High, 0 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1218/010/">T1218.010</a></td><td>regsvr32 &#x27;Squiblydoo&#x27; remote scriptlet</td><td><span class="pill ok">Caught</span></td><td>regsvr32 ran a script from the internet <span class="mute">(High, 3 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1059/005/">T1059.005</a></td><td>A .vbs script opened from Downloads</td><td><span class="pill ok">Caught</span></td><td>A script file from a download or user folder is running <span class="mute">(High, 1 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1003/001/">T1003.001</a></td><td>comsvcs.dll MiniDump of a process (fake PID)</td><td><span class="pill ok">Caught</span></td><td>Something is copying Windows&#x27; password memory (LSASS) <span class="mute">(High, 0 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1003/002/">T1003.002</a></td><td>Copying the SYSTEM registry hive</td><td><span class="pill miss">Missed</span></td><td>Finished too quickly in this run. The same test was caught in an earlier run.</td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1490/">T1490</a></td><td>Deleting Windows&#x27; shadow copies</td><td><span class="pill ok">Caught</span></td><td>Something is deleting Windows&#x27; backup copies <span class="mute">(High, 1 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1136/001/">T1136.001</a></td><td>Creating a local Windows account</td><td><span class="pill ok">Caught</span></td><td>New Windows account created: sstest <span class="mute">(Medium, 35 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1070/001/">T1070.001</a></td><td>Clearing a Windows event log</td><td><span class="pill ok">Caught</span></td><td>The Windows PowerShell event log was cleared <span class="mute">(High, 33 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1543/003/">T1543.003</a></td><td>Installing a service that runs from Temp</td><td><span class="pill ok">Caught</span></td><td>New Windows service installed: SSTestSvc <span class="mute">(High, 31 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1053/005/">T1053.005</a></td><td>Scheduled task that runs encoded PowerShell</td><td><span class="pill ok">Caught</span></td><td>New scheduled task: \SSTestTask <span class="mute">(High, 29 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1562/001/">T1562.001</a></td><td>Turning off Defender real-time protection</td><td><span class="pill miss">Missed</span></td><td>Defender on the test machine is centrally managed, and Windows didn&#x27;t record the change, so there was nothing for SentySurf to see. This one couldn&#x27;t be tested fairly on this machine.</td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1555/003/">T1555.003</a></td><td>Unsigned program in Temp holding a browser password file open</td><td><span class="pill ok">Caught</span></td><td>ss_reader.exe is reading your browser&#x27;s saved passwords or cookies <span class="mute">(High, 18 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1562/001/">T1562.001</a></td><td>Forcefully ending SentySurf&#x27;s live protection</td><td><span class="pill ok">Caught</span></td><td>Live protection was stopped unexpectedly and has restarted <span class="mute">(Medium, 25 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1070/">T1070</a></td><td>Deleting a line from SentySurf&#x27;s alert history</td><td><span class="pill ok">Caught</span></td><td>SentySurf&#x27;s alert history was edited or deleted <span class="mute">(High, 21 s)</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="not-tested">Not tested yet</h2>
+  <ul><li><b>Office document starting a command</b> (T1204.002): no Microsoft Office on the test machine.</li><li><b>Mac password-stealer tricks</b> (T1056.002 / T1555.001): Windows test machine.</li></ul>
+
+  <h2 id="limits">What these results mean</h2>
+  <ul>
+    <li>They show whether SentySurf notices each technique. They don't show how it would do against a particular piece
+      of malware, which may use techniques not on this list.</li>
+    <li>SentySurf raises alerts. It doesn't stop or remove anything, so keep your antivirus running alongside it.</li>
+    <li>Commands that finish in a fraction of a second can slip between SentySurf's checks. Windows' own records catch
+      many of these later, but not all.</li>
+  </ul>
+  <p>The test script is part of SentySurf's source. Questions about the method, or a technique you'd like us to add:
+    <a href="mailto:support@sentysurf.com">support@sentysurf.com</a>.</p>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="brand" href="/"><img src="/logo.png" alt="">SentySurf</a>
+    <p class="fine">Security monitoring for Windows, macOS and Linux. Built to sit next to your antivirus, not replace it.</p>
+    <p class="fine">© 2026 SentySurf</p></div>
+  <div><h4>Product</h4><ul><li><a href="/#product">Dashboard</a></li><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#family">Family</a></li><li><a href="/check">Browser check</a></li><li><a href="/linkguard">Link Guard</a></li><li><a href="/#download">Download</a></li></ul></div>
+  <div><h4>Support</h4><ul><li><a href="/help">Help</a></li><li><a href="mailto:support@sentysurf.com">support@sentysurf.com</a></li><li><a href="https://github.com/ejimkelvin-ai/sentysurf-releases/releases">All releases</a></li></ul></div>
+  <div><h4>Trust</h4><ul><li><a href="/testing">Detection testing</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/help#checksum">Verify a download</a></li></ul></div>
+</div></footer>
+</body>
+</html>
