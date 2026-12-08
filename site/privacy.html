@@ -18,8 +18,8 @@
 
 <main class="prose privacy" id="main">
   <h1>Privacy statement</h1>
-  <p class="meta">Effective <time datetime="2026-12-07">December 7, 2026</time> · Version 2026-12-07 · <a href="#changes-to-this-statement">What changed</a></p>
-  <p class="lede">This statement applies to the SentySurf app (version 2.25.0 and later) on Windows, macOS and Linux, and to the website sentysurf.com. It replaces the statement dated 2026-12-01; <a href="#changes-to-this-statement">section 13</a> lists what changed. The same statement is in the app under <b>Privacy</b>.</p>
+  <p class="meta">Effective <time datetime="2026-12-08">December 8, 2026</time> · Version 2026-12-08 · <a href="#changes-to-this-statement">What changed</a></p>
+  <p class="lede">This statement applies to the SentySurf app (version 2.26.0 and later) on Windows, macOS and Linux, and to the website sentysurf.com. It replaces the statement dated 2026-12-07; <a href="#changes-to-this-statement">section 13</a> lists what changed. The same statement is in the app under <b>Privacy</b>.</p>
 
 
 
@@ -114,7 +114,7 @@
 <tr role="row"><th scope="row" role="rowheader">Update check</th><td role="cell" data-label="What is sent">A request for the latest version, and for the list of current browser versions used by the out-of-date browser check. Each shows your IP address and SentySurf's version number. Nothing else about you or your computer.</td><td role="cell" data-label="Recipient">GitHub (<code>api.github.com</code>), where SentySurf's releases are published</td><td role="cell" data-label="When">About every 6 hours while live protection or the window is running</td><td role="cell" data-label="How long it is kept">Under GitHub's privacy statement. We receive nothing.</td></tr>
 <tr role="row"><th scope="row" role="rowheader">Automatic update</th><td role="cell" data-label="What is sent">A download request from your IP address. The new version is installed only if it matches the release's published SHA-256 checksum.</td><td role="cell" data-label="Recipient">GitHub</td><td role="cell" data-label="When">When a new version is out and automatic updates are on</td><td role="cell" data-label="How long it is kept">Under GitHub's privacy statement</td></tr>
 <tr role="row"><th scope="row" role="rowheader">Password check</th><td role="cell" data-label="What is sent">The first 5 characters of the password's SHA-1 hash. The password never leaves your computer and is never saved.</td><td role="cell" data-label="Recipient">Have I Been Pwned (<code>api.pwnedpasswords.com</code>), which answers with matching hashes padded with decoys</td><td role="cell" data-label="When">Only when you use it</td><td role="cell" data-label="How long it is kept">Under Have I Been Pwned's policy</td></tr>
-<tr role="row"><th scope="row" role="rowheader">App update list (Windows)</th><td role="cell" data-label="What is sent">The requests Windows' built-in winget tool makes to find which of your apps have updates</td><td role="cell" data-label="Recipient">Microsoft's app catalogue</td><td role="cell" data-label="When">During scans, including the daily automatic scan. On macOS and Linux there is no connection: SentySurf reads the lists the system already has.</td><td role="cell" data-label="How long it is kept">Under Microsoft's privacy statement</td></tr>
+<tr role="row"><th scope="row" role="rowheader">App update list (Windows)</th><td role="cell" data-label="What is sent">The requests Windows' built-in winget tool makes to find which of your apps have updates</td><td role="cell" data-label="Recipient">Microsoft's app catalogue</td><td role="cell" data-label="When">During scans, including the daily automatic scan, and once a day for app update reminders when they are on. On macOS and Linux there is no connection: SentySurf reads the lists the system already has.</td><td role="cell" data-label="How long it is kept">Under Microsoft's privacy statement</td></tr>
 <tr role="row"><th scope="row" role="rowheader">Family mode</th><td role="cell" data-label="What is sent">An encrypted summary of this computer's security (contents below). The relays see only encrypted data, its size and time, and, like any server, your IP address.</td><td role="cell" data-label="Recipient"><code>relay.sentysurf.com</code> (ours, run on Cloudflare) and the public <code>ntfy.sh</code> service, both at once so the family keeps working if one is down</td><td role="cell" data-label="When">Only if you set it up: about every 20 minutes, and right away when protection turns on or off or a family member presses Refresh</td><td role="cell" data-label="How long it is kept"><code>relay.sentysurf.com</code>: purged after 12 hours. <code>ntfy.sh</code>: under its own policy (about 12 hours at the time of writing).</td></tr>
 <tr role="row"><th scope="row" role="rowheader">Home network checks</th><td role="cell" data-label="What is sent">Scan network sends one empty packet to each address on your local network. Network watch only reads the devices your computer has already seen. Both ask your router whether UPnP is on, check whether it accepts Telnet or unencrypted web logins, and look up device names.</td><td role="cell" data-label="Recipient">Devices on your local network, and your normal DNS server (usually your router)</td><td role="cell" data-label="When">Scan network when you click it. Network watch every 10 minutes after your first scan, unless you turn it off.</td><td role="cell" data-label="How long it is kept">Not sent to us</td></tr>
 <tr role="row"><th scope="row" role="rowheader">SIEM forwarding</th><td role="cell" data-label="What is sent">Alerts and scan results</td><td role="cell" data-label="Recipient">Only the destinations you set: Windows Event Log, a local file, your syslog server or your HTTPS collector</td><td role="cell" data-label="When">Only if you turn it on</td><td role="cell" data-label="How long it is kept">Under your control</td></tr>
@@ -215,6 +215,12 @@
 
 <p>We update this statement when SentySurf's features or the law change. The effective date at the top identifies the version. Changes are listed in the app's release notes, the new statement ships with the app update, and it is published at <a href="https://sentysurf.com/privacy">sentysurf.com/privacy</a>. Earlier versions are in the public history of the sentysurf-releases repository on GitHub (<a href="https://github.com/ejimkelvin-ai/sentysurf-releases/commits/main/site/privacy.html">github.com/ejimkelvin-ai/sentysurf-releases</a>).</p>
 
+<p><b>What changed on 2026-12-08:</b></p>
+
+<ul>
+  <li>Section 4: the app update list can also be refreshed once a day for app update reminders, even when the daily scan is off. Nothing new is sent.</li>
+</ul>
+
 <p><b>What changed on 2026-12-07:</b></p>
 
 <ul>
@@ -241,7 +247,7 @@
 
 <p>If you need this statement in another format, or have any question about it, email <a href="mailto:support@sentysurf.com">support@sentysurf.com</a>.</p>
 
-<p class="meta end">Effective date: <time datetime="2026-12-07">2026-12-07</time>.</p>
+<p class="meta end">Effective date: <time datetime="2026-12-08">2026-12-08</time>.</p>
 </main>
 
 <footer><div class="wrap">
