@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-08",
   "note": "Current stable major versions. Updated by the weekly SentySurf maintenance task.",
   "chrome": 159,
-  "firefox": 161,
+  "firefox": 162,
   "safari": 27,
   "safari_min_supported": 26
 }
