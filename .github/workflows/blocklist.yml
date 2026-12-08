@@ -30,17 +30,17 @@ jobs:
         run: |
           if ! gh release view blocklist --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create blocklist --repo "$GITHUB_REPOSITORY" --prerelease --title "Link Guard phishing list" \
-              --notes "Data for the SentySurf Link Guard browser extension, rebuilt every 6 hours. Not an app release. Source: Phishing.Database (MIT licence)."
+              --notes "Data for the SentySurf Link Guard browser extension, rebuilt every 6 hours. Not an app release. Sources: Phishing.Database (MIT licence); EasyPrivacy (GPLv3 / CC BY-SA 3.0, https://easylist.to)."
           fi
           gh release upload blocklist out/phishing.bin out/phishing.json --clobber --repo "$GITHUB_REPOSITORY"
       - name: Publish for the extension (single-commit data branch, readable by any extension without extra permissions)
         run: |
-          mkdir -p /tmp/data && cp out/phishing.bin out/phishing.json /tmp/data/
+          mkdir -p /tmp/data && cp out/phishing.bin out/phishing.json /tmp/data/ && (cp out/trackers.json /tmp/data/ 2>/dev/null || true)
           cd /tmp/data
           git init -q -b linkguard-data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          printf 'Data for the SentySurf Link Guard browser extension, rebuilt every 6 hours by .github/workflows/blocklist.yml on main.\nSource: Phishing.Database (MIT licence).\n' > README.md
+          printf 'Data for the SentySurf Link Guard browser extension, rebuilt every 6 hours by .github/workflows/blocklist.yml on main.\nSources: Phishing.Database (MIT licence); EasyPrivacy (GPLv3 / CC BY-SA 3.0, https://easylist.to).\n' > README.md
           git add -A && git commit -q -m "Link Guard phishing list $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" linkguard-data
 

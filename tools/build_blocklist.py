@@ -23,6 +23,26 @@ NEVER = {"github.io", "github.com", "githubusercontent.com", "google.com", "goog
          "webcindario.com", "weeblysite.com", "duckdns.org", "surge.sh", "fleek.co", "jimdosite.com", "mailchimpsites.com", "strikingly.com"}
 DOMAIN_RX = re.compile(r"^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$")
 UA = {"User-Agent": "SentySurf-blocklist-builder (+https://sentysurf.com)"}
+TRACKERS = "https://easylist.to/easylist/easyprivacy.txt"
+TRACKER_MAX = 40000
+TRACKER_RX = re.compile(r"^\|\|([a-z0-9.-]+\.[a-z]{2,})\^(?:\$third-party)?$")
+
+
+def tracker_domains():
+    """Domain-only entries from EasyPrivacy (licence: GPLv3 or CC BY-SA 3.0, with attribution). Rules with
+    paths or other options are skipped: the extension only blocks whole tracker domains, and only when they're
+    loaded by another site (third-party), so it can't break the site you're visiting."""
+    try:
+        text = fetch(TRACKERS).decode("utf-8", "replace")
+    except Exception as e:  # noqa: BLE001
+        print("tracker list unavailable:", e)
+        return []
+    out = set()
+    for line in text.splitlines():
+        m = TRACKER_RX.match(line.strip().lower())
+        if m and m.group(1) not in NEVER and DOMAIN_RX.match(m.group(1)):
+            out.add(m.group(1))
+    return sorted(out)[:TRACKER_MAX]
 
 
 def fetch(url, limit=200_000_000):
@@ -70,6 +90,13 @@ def main(out):
             "sha256": hashlib.sha256(data).hexdigest(), "record_bytes": 8,
             "source": "Phishing.Database (https://github.com/Phishing-Database/Phishing.Database), MIT licence",
             "excluded": f"top {TOP_KEEP} Tranco sites and shared hosting platforms"}
+    trackers = tracker_domains()
+    if len(trackers) >= 500:
+        tdata = json.dumps({"updated": meta["updated"], "count": len(trackers), "domains": trackers,
+                            "source": "EasyPrivacy (https://easylist.to), GPLv3 / CC BY-SA 3.0"},
+                           separators=(",", ":")).encode()
+        (out / "trackers.json").write_bytes(tdata)
+        meta.update(trackers_sha256=hashlib.sha256(tdata).hexdigest(), trackers_count=len(trackers))
     (out / "phishing.json").write_text(json.dumps(meta, indent=2))
     print(json.dumps(meta))
 
