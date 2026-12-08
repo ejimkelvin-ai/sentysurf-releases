@@ -18,8 +18,8 @@
 
 <main class="prose privacy" id="main">
   <h1>Privacy statement</h1>
-  <p class="meta">Effective <time datetime="2026-12-08">December 8, 2026</time> · Version 2026-12-08 · <a href="#changes-to-this-statement">What changed</a></p>
-  <p class="lede">This statement applies to the SentySurf app (version 2.26.0 and later) on Windows, macOS and Linux, and to the website sentysurf.com. It replaces the statement dated 2026-12-07; <a href="#changes-to-this-statement">section 13</a> lists what changed. The same statement is in the app under <b>Privacy</b>.</p>
+  <p class="meta">Effective <time datetime="2026-12-09">December 9, 2026</time> · Version 2026-12-09 · <a href="#changes-to-this-statement">What changed</a></p>
+  <p class="lede">This statement applies to the SentySurf app (version 2.27.0 and later) on Windows, macOS and Linux, and to the website sentysurf.com. It replaces the statement dated 2026-12-08; <a href="#changes-to-this-statement">section 13</a> lists what changed. The same statement is in the app under <b>Privacy</b>.</p>
 
 
 
@@ -71,8 +71,8 @@
 
 <ul>
   <li>Security settings: firewall, antivirus, encryption, updates, sharing and sign-in options. On Windows, also Microsoft Defender's record of threats it found in the last 30 days (threat name, date, file location and what Defender did).</li>
-  <li>Programs and system: running programs, their network connections and digital signatures; startup entries, scheduled tasks and services; installed programs and their versions; members of the Administrators group.</li>
-  <li>Event logs: Windows event logs for failed sign-ins and blocked apps.</li>
+  <li>Programs and system: running programs, their command lines, network connections and digital signatures; startup entries, scheduled tasks and services; installed programs and their versions; members of the Administrators group. For unsigned programs running from your user folders, the names of the files they have open, to spot one reading your browser's saved passwords (SentySurf doesn't read those files itself).</li>
+  <li>Event logs: Windows event logs for failed sign-ins and blocked apps; records of event logs being cleared, services and scheduled tasks being added, Windows accounts being created and Microsoft Defender being turned off; and PowerShell scripts that Windows itself flags as suspicious (the first 300 characters, shown in the alert).</li>
   <li>Network: your Wi-Fi network's name and security type (never its password); the hosts file and network settings such as proxy and DNS; the connection records that remote-control apps (AnyDesk, TeamViewer, RustDesk) and Windows Remote Desktop keep; the devices your computer already sees on your home network.</li>
   <li>Browsers: installed browsers and their version numbers, extensions and browser settings (home page, search engine, start-up pages, policies).</li>
   <li>Camera and microphone: the system's own record of which apps used them. SentySurf never records or receives audio or video.</li>
@@ -80,6 +80,8 @@
   <li>Clipboard Guard: copied text, in memory only, to see whether it is a crypto wallet address. If it catches a swap, the alert shows a shortened form of the two addresses (first 6 and last 4 characters). Nothing else you copy is saved.</li>
   <li>Safety check: files and links, only when you choose them.</li>
 </ul>
+
+<p>SentySurf's live protection also keeps a fingerprint of its own alert log, to notice if earlier alerts are deleted or changed, and records when it stopped running and why, to restart itself and tell you if something stopped it.</p>
 
 <p>SentySurf never reads the contents of your documents, emails or messages, your browsing history, cookies or saved passwords, and it does not collect your location.</p>
 
@@ -215,6 +217,12 @@
 
 <p>We update this statement when SentySurf's features or the law change. The effective date at the top identifies the version. Changes are listed in the app's release notes, the new statement ships with the app update, and it is published at <a href="https://sentysurf.com/privacy">sentysurf.com/privacy</a>. Earlier versions are in the public history of the sentysurf-releases repository on GitHub (<a href="https://github.com/ejimkelvin-ai/sentysurf-releases/commits/main/site/privacy.html">github.com/ejimkelvin-ai/sentysurf-releases</a>).</p>
 
+<p><b>What changed on 2026-12-09:</b></p>
+
+<ul>
+  <li>Section 2 adds what SentySurf reads for its new attack-detection checks: program command lines, the files unsigned programs in your user folders have open, and more Windows event log records. All of it stays on your computer; alerts sent to your family include only their titles.</li>
+</ul>
+
 <p><b>What changed on 2026-12-08:</b></p>
 
 <ul>
@@ -247,7 +255,7 @@
 
 <p>If you need this statement in another format, or have any question about it, email <a href="mailto:support@sentysurf.com">support@sentysurf.com</a>.</p>
 
-<p class="meta end">Effective date: <time datetime="2026-12-08">2026-12-08</time>.</p>
+<p class="meta end">Effective date: <time datetime="2026-12-09">2026-12-09</time>.</p>
 </main>
 
 <footer><div class="wrap">
