@@ -24,7 +24,7 @@ NEVER = {"github.io", "github.com", "githubusercontent.com", "google.com", "goog
 DOMAIN_RX = re.compile(r"^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$")
 UA = {"User-Agent": "SentySurf-blocklist-builder (+https://sentysurf.com)"}
 TRACKERS = "https://easylist.to/easylist/easyprivacy.txt"
-TRACKER_MAX = 40000
+TRACKER_MAX = 150000
 TRACKER_RX = re.compile(r"^\|\|([a-z0-9.-]+\.[a-z]{2,})\^(?:\$third-party)?$")
 
 
