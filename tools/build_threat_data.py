@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the threat data used by SentySurf for Android.
+"""Build the threat data (only sources whose licences allow use in a commercial product) used by SentySurf for Android.
 
 Outputs (in the folder given as the first argument):
   domains.txt.gz  known phishing, malware and stalkerware-server domains, one per line (the phone's web shield)
@@ -7,7 +7,7 @@ Outputs (in the folder given as the first argument):
   meta.json       counts, sources and build time
 
 Sources (all public, attribution in meta.json and the release notes):
-  Phishing.Database active domains (MIT), Phishing Army extended list (CC BY-NC 4.0),
+  Phishing.Database active domains (MIT),
   Coalition Against Stalkerware / Echap stalkerware indicators (CC BY 4.0).
 Domains that are in the Tranco top 10,000 are removed so a mistake in a feed can't block a major site.
 """
@@ -22,7 +22,6 @@ UA = {"User-Agent": "SentySurf threat-data builder (+https://sentysurf.com)"}
 
 FEEDS = {
     "Phishing.Database": "https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt",
-    "Phishing Army": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
 }
 TRACKERS = "https://easylist.to/easylist/easyprivacy.txt"
 TRACKER_RX = re.compile(r"^\|\|([a-z0-9.-]+\.[a-z]{2,})\^(?:\$third-party)?$")
