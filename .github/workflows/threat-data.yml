@@ -1,0 +1,39 @@
+name: Android threat data
+
+# Rebuilds the lists SentySurf for Android downloads (dangerous sites for the web shield, known stalkerware for the
+# app scanner) every 6 hours and publishes them as the "threat-data" pre-release. Not an app release.
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/build_threat_data.py, .github/workflows/threat-data.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threat-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pyyaml
+      - run: python tools/build_threat_data.py out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view threat-data --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create threat-data --repo "$GITHUB_REPOSITORY" --prerelease --title "Android threat data" \
+              --notes "Data for SentySurf for Android, rebuilt every 6 hours. Not an app release. Sources: Phishing.Database (MIT), URLhaus by abuse.ch (CC0), Phishing Army (CC BY-NC 4.0, https://phishing.army), stalkerware indicators by Echap and the Coalition Against Stalkerware (CC BY 4.0, https://github.com/AssoEchap/stalkerware-indicators). Popular sites are removed using the Tranco list."
+          fi
+          gh release upload threat-data out/domains.txt.gz out/apps.json out/meta.json --clobber --repo "$GITHUB_REPOSITORY"
