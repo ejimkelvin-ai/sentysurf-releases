@@ -7,20 +7,29 @@
 <meta name="description" content="Installing SentySurf, which download to choose, what to do if Windows blocks it, and setting up Family mode.">
 <link rel="icon" href="/favicon.ico">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=17">
+<link rel="stylesheet" href="/style.css?v=18">
 <link rel="canonical" href="https://sentysurf.com/help">
+<script src="/site.js?v=1" defer></script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="/"><img src="/logo.png" alt="">SentySurf</a>
-  <nav class="nav-links"><a href="/#capabilities" class="hide-sm">Capabilities</a><a href="/testing" class="hide-sm">Testing</a><a href="/check">Browser check</a><a href="/help" class="hide-sm">Help</a><a href="/privacy" class="hide-sm">Privacy</a><a class="btn btn-primary btn-sm" href="/#download">Download</a></nav>
+  <a class="brand" href="/"><img src="/logo.png" alt="" width="26" height="26">SentySurf</a>
+  <nav class="nav-links" aria-label="Main">
+    <details class="menu hide-sm"><summary>Security</summary><div class="menu-panel"><a href="/features#remote"><b>Remote-access alerts</b><span>Know the moment someone connects to your computer</span></a><a href="/features#ransomware"><b>Ransomware shield</b><span>Catches file-encrypting programs and pauses them</span></a><a href="/features#changes"><b>Change alerts</b><span>New startup programs, admin accounts and switched-off protection</span></a><a href="/features#app-scanner"><b>App scanner for Android</b><span>Stalkerware, fake apps and hidden apps</span></a><a href="/features#web-shield"><b>Web shield and Link Guard</b><span>Blocks known phishing and malware sites</span></a><a class="menu-all" href="/features#security">All security features</a></div></details>
+    <details class="menu hide-sm"><summary>Privacy</summary><div class="menu-panel"><a href="/features#camera"><b>Camera and microphone</b><span>See which apps are using them right now</span></a><a href="/features#scam-messages"><b>Scam texts and calls</b><span>Warnings before you tap or pick up, on Android</span></a><a href="/features#passwords"><b>Leaked password check</b><span>Find out if a password is in a data breach</span></a><a href="/password"><b>Password generator</b><span>Strong random passwords, made in your browser</span></a><a href="/check"><b>Browser check</b><span>What your browser gives away, in seconds</span></a><a class="menu-all" href="/features#privacy">All privacy features</a></div></details>
+    <details class="menu hide-sm"><summary>Performance</summary><div class="menu-panel"><a href="/features#app-updates"><b>App updates</b><span>See out-of-date apps and update them all at once</span></a><a href="/features#startup"><b>Startup programs</b><span>What starts with your computer, and what's new</span></a><a href="/features#cpu"><b>Slowdowns and cryptominers</b><span>Programs quietly using your processor</span></a><a href="/features#backups"><b>Backup check</b><span>Is anything actually backing up your files?</span></a><a class="menu-all" href="/features#performance">All performance features</a></div></details>
+    <a href="/testing" class="hide-sm">Testing</a>
+    <a href="/help" class="hide-sm">Help</a>
+    <a href="/features" class="show-sm">Features</a>
+    <a class="btn btn-primary btn-sm" href="/#download">Download</a>
+  </nav>
 </div></header>
 
 <main class="prose">
   <h1>Help</h1>
   <p class="lede">Installing SentySurf, understanding its alerts and getting unstuck. Can't find your answer? Email <a href="mailto:support@sentysurf.com">support@sentysurf.com</a>.</p>
   <nav class="help-toc" aria-label="Help topics">
-    <div><h3>Installing</h3><ul><li><a href="#which">Which download do I need?</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#mac">Installing on a Mac</a></li><li><a href="#linux">Installing on Linux</a></li><li><a href="#checksum">Check your download</a></li><li><a href="#updates">Updates</a></li></ul></div>
+    <div><h3>Installing</h3><ul><li><a href="#which">Which download do I need?</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#mac">Installing on a Mac</a></li><li><a href="#android">Installing on Android</a></li><li><a href="#checksum">Check your download</a></li><li><a href="#updates">Updates</a></li></ul></div>
     <div><h3>If Windows or your antivirus blocks it</h3><ul><li><a href="#smartscreen">“Windows protected your PC”</a></li><li><a href="#smart-app-control">“Smart App Control blocked an app”</a></li><li><a href="#cant-run">Nothing happens, or “This app can't run on your PC”</a></li><li><a href="#quarantined">My antivirus quarantined SentySurf</a></li></ul></div>
     <div><h3>Alerts and what to do</h3><ul><li><a href="#act-now">What do "Act now", "Worth checking" and "Likely normal" mean?</a></li><li><a href="#protection-stopped">"Live protection was stopped unexpectedly"</a></li><li><a href="#antivirus-found">My antivirus found a threat. Is it real?</a></li><li><a href="#update-reminders">SentySurf keeps telling me apps need updating</a></li><li><a href="#browser-out-of-date">SentySurf says my browser is out of date</a></li><li><a href="#network">The Network page shows a device I don't recognise</a></li></ul></div>
     <div><h3>Protection features</h3><ul><li><a href="#protection-tools">Running an antivirus scan from SentySurf</a></li><li><a href="#ask-to-connect">&quot;Just connected to the internet&quot;: should I allow it?</a></li><li><a href="#recovery-points">Getting files back with a recovery point</a></li><li><a href="#ransomware">How the ransomware shield works</a></li><li><a href="#folder-lock">A game or app can't save files after turning on Windows folder lock</a></li><li><a href="#locked-extension">An extension won't remove, or keeps coming back</a></li><li><a href="#moved">Where did Password check and Allowlist go?</a></li></ul></div>
@@ -37,8 +46,7 @@
       (Snapdragon, many Copilot+ PCs) need the <a href="/download/arm64">ARM64 version</a>: Settings → System → About
       shows “ARM-based processor” under System type.</li>
     <li><b>Mac</b>: Apple menu → About This Mac. “Chip: Apple M…” means Apple silicon; “Processor: Intel” means Intel.</li>
-    <li><b>Linux</b>: run <code>uname -m</code>. <code>x86_64</code> needs the x86_64 build, <code>aarch64</code> the ARM64
-      build. Use the .deb on Ubuntu, Debian, Mint and Pop!_OS, and the .tar.gz anywhere else.</li>
+    <li><b>Android</b>: one download works on every Android phone and tablet (Android 8 or newer).</li>
   </ul>
 
   <h2 id="requirements">Requirements</h2>
@@ -46,8 +54,7 @@
     <li><b>Windows</b> 10 (version 1809 or newer) or 11, 64-bit, and an administrator account to install. Not
       supported: S mode, 32-bit Windows.</li>
     <li><b>macOS</b> 12 Monterey or newer, Apple silicon or Intel.</li>
-    <li><b>Linux</b> with glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+, Fedora 36+ and similar), x86_64 or ARM64,
-      and a graphical desktop for the app window. Live protection uses systemd.</li>
+    <li><b>Android</b> 8 or newer. Scam call protection needs Android 10 or newer.</li>
   </ul>
 
   <h2 id="mac">Installing on a Mac</h2>
@@ -59,17 +66,23 @@
   </ol>
   <p>Updates: SentySurf tells you when a new version is out, downloads the disk image and checks its checksum. Drag the new copy onto Applications and choose Replace.</p>
 
-  <h2 id="linux">Installing on Linux</h2>
-  <p><b>Ubuntu, Debian, Mint, Pop!_OS</b>: download the .deb for your processor, then run</p>
-  <pre>sudo apt install ./SentySurf-Linux-x86_64.deb</pre>
-  <p>Open SentySurf from your app menu, or run <code>sentysurf</code>. To remove it: <code>sudo apt remove sentysurf</code>.</p>
-  <p><b>Other distributions</b>: extract the .tar.gz somewhere you keep apps and run the included installer, which adds
-    SentySurf to your app menu for your user only:</p>
-  <pre>mkdir -p ~/.local/opt && tar -xzf SentySurf-Linux-x86_64.tar.gz -C ~/.local/opt
-~/.local/opt/SentySurf/install.sh</pre>
-  <p>Turn on <b>Live protection</b> in the app to start watching at every login (it installs a systemd user
-    service, <code>sentysurf-watch.service</code>). Some checks, such as firewall rules, need SentySurf to be run
-    with <code>sudo</code> to see everything; the app tells you when that's the case.</p>
+  <h2 id="android">Installing on Android</h2>
+  <p>SentySurf for Android is a test version until it's on Google Play, so you install it from the file. Android
+    warns about any app that doesn't come from a store; that's expected.</p>
+  <ol>
+    <li>On your phone, open <a href="/#dl-android">sentysurf.com</a> and tap <b>Download APK</b>.</li>
+    <li>Open the downloaded file from your notifications or the Files app. When Android asks, allow your browser to
+      <b>install unknown apps</b>, then tap <b>Install</b>.</li>
+    <li><b>Samsung phones</b>: if Auto Blocker stops the install, turn it off in <b>Settings &gt; Security and privacy &gt;
+      Auto Blocker</b>, install SentySurf, then turn Auto Blocker back on.</li>
+    <li>If Google Play Protect or your antivirus says the app is unknown, choose <b>Install anyway</b> (Play Protect may
+      offer to scan it first; that's fine).</li>
+    <li>Open SentySurf. The check-up runs straight away. Turn on what you want in <b>Protect</b>: the web shield asks
+      to set up a VPN, scam message protection asks for notification access, and call protection asks to be your
+      call screening app.</li>
+  </ol>
+  <p>The web shield uses Android's VPN slot, which only one app can have at a time. If you use a VPN app such as
+    Surfshark, turning on the web shield switches it off, and the other way round.</p>
 
   <h2 id="checksum">Check your download</h2>
   <p>Every release includes <code>SHA256SUMS.txt</code> on the
@@ -187,12 +200,12 @@
 </main>
 
 <footer><div class="wrap">
-  <div><a class="brand" href="/"><img src="/logo.png" alt="">SentySurf</a>
-    <p class="fine">Security monitoring for Windows, macOS and Linux. Built to sit next to your antivirus, not replace it.</p>
-    <p class="fine">© 2026 SentySurf</p></div>
-  <div><h4>Product</h4><ul><li><a href="/#product">Dashboard</a></li><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#family">Family</a></li><li><a href="/check">Browser check</a></li><li><a href="/linkguard">Link Guard</a></li><li><a href="/#download">Download</a></li></ul></div>
-  <div><h4>Support</h4><ul><li><a href="/help">Help</a></li><li><a href="mailto:support@sentysurf.com">support@sentysurf.com</a></li><li><a href="https://github.com/ejimkelvin-ai/sentysurf-releases/releases">All releases</a></li></ul></div>
-  <div><h4>Trust</h4><ul><li><a href="/testing">Detection testing</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/help#checksum">Verify a download</a></li></ul></div>
+  <div><a class="brand" href="/"><img src="/logo.png" alt="" width="26" height="26">SentySurf</a>
+    <p class="fine">Free security for Windows, Mac and Android. Built to sit next to your antivirus, not replace it.</p>
+    <p class="fine">© <span data-year>2026</span> SentySurf</p></div>
+  <div><h4>Product</h4><ul><li><a href="/features#security">Security</a></li><li><a href="/features#privacy">Privacy</a></li><li><a href="/features#performance">Performance</a></li><li><a href="/features#family">Family</a></li><li><a href="/linkguard">Link Guard</a></li><li><a href="/#download">Download</a></li></ul></div>
+  <div><h4>Free tools</h4><ul><li><a href="/check">Browser check</a></li><li><a href="/password">Password generator</a></li></ul><h4>Support</h4><ul><li><a href="/help">Help</a></li><li><a href="mailto:support@sentysurf.com">support@sentysurf.com</a></li></ul></div>
+  <div><h4>Trust</h4><ul><li><a href="/testing">Detection testing</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/help#checksum">Verify a download</a></li><li><a href="https://github.com/ejimkelvin-ai/sentysurf-releases/releases">All releases</a></li></ul></div>
 </div></footer>
 </body>
 </html>
