@@ -7,7 +7,7 @@ Outputs (in the folder given as the first argument):
   meta.json       counts, sources and build time
 
 Sources (all public, attribution in meta.json and the release notes):
-  Phishing.Database active domains (MIT), URLhaus host file (CC0), Phishing Army extended list (CC BY-NC 4.0),
+  Phishing.Database active domains (MIT), URLhaus online URLs (CC0), Phishing Army extended list (CC BY-NC 4.0),
   Coalition Against Stalkerware / Echap stalkerware indicators (CC BY 4.0).
 Domains that are in the Tranco top 10,000 are removed so a mistake in a feed can't block a major site.
 """
@@ -22,7 +22,7 @@ UA = {"User-Agent": "SentySurf threat-data builder (+https://sentysurf.com)"}
 
 FEEDS = {
     "Phishing.Database": "https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt",
-    "URLhaus": "https://urlhaus.abuse.ch/downloads/hostfile/",
+    "URLhaus": "https://urlhaus.abuse.ch/downloads/text_online/",
     "Phishing Army": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
 }
 STALKERWARE = "https://raw.githubusercontent.com/AssoEchap/stalkerware-indicators/master/ioc.yaml"
@@ -44,6 +44,8 @@ def hosts_from(text):
         line = line.split("#", 1)[0].strip().lower()
         if not line:
             continue
+        if "://" in line:                       # a full URL: keep its host
+            line = line.split("://", 1)[1].split("/", 1)[0].split(":", 1)[0].split("@")[-1]
         parts = line.split()
         h = parts[-1] if len(parts) > 1 and parts[0] in ("0.0.0.0", "127.0.0.1", "::1") else parts[0]
         h = h.strip(".")
