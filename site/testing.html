@@ -27,9 +27,9 @@
 
 <main class="prose wide-table">
   <h1>Detection testing</h1>
-  <p class="meta">Last run 2026-12-08 · SentySurf 2.28 · Windows</p>
+  <p class="meta">Last run 2026-12-10 · SentySurf 2.29.1 · Windows</p>
   <p class="lede">We ran 20 common attack techniques against SentySurf's live protection and recorded what it
-    caught. It caught <b>17 of 20</b>. Every result is below, including the misses.</p>
+    caught. It caught <b>16 of 20</b>. Every result is below, including the misses.</p>
 
   <h2 id="method">How we test</h2>
   <p>The techniques come from <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a>, the public catalogue of what
@@ -57,7 +57,7 @@
     <tr><td><a href="https://attack.mitre.org/techniques/T1059/005/">T1059.005</a></td><td>A .vbs script opened from Downloads</td><td><span class="pill ok">Caught</span></td><td>A script file from a download or user folder is running <span class="mute">(High, 1 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1003/001/">T1003.001</a></td><td>comsvcs.dll MiniDump of a process (fake PID)</td><td><span class="pill ok">Caught</span></td><td>Something is copying Windows&#x27; password memory (LSASS) <span class="mute">(High, 0 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1003/002/">T1003.002</a></td><td>Copying the SYSTEM registry hive</td><td><span class="pill miss">Missed</span></td><td>Finished too quickly in this run. The same test was caught in an earlier run.</td></tr>
-    <tr><td><a href="https://attack.mitre.org/techniques/T1490/">T1490</a></td><td>Deleting Windows&#x27; shadow copies</td><td><span class="pill ok">Caught</span></td><td>Something is deleting Windows&#x27; backup copies <span class="mute">(High, 1 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1490/">T1490</a></td><td>Deleting Windows&#x27; shadow copies</td><td><span class="pill miss">Missed</span></td><td>The command finished before SentySurf&#x27;s next look at new programs. It was caught in the previous run (High, 1 s), so this one depends on timing.</td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1136/001/">T1136.001</a></td><td>Creating a local Windows account</td><td><span class="pill ok">Caught</span></td><td>New Windows account created: sstest <span class="mute">(Medium, 35 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1070/001/">T1070.001</a></td><td>Clearing a Windows event log</td><td><span class="pill ok">Caught</span></td><td>The Windows PowerShell event log was cleared <span class="mute">(High, 33 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1543/003/">T1543.003</a></td><td>Installing a service that runs from Temp</td><td><span class="pill ok">Caught</span></td><td>New Windows service installed: SSTestSvc <span class="mute">(High, 31 s)</span></td></tr>
