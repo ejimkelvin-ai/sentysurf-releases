@@ -109,12 +109,13 @@
 
 <h2 id="changes-sentysurf-makes-to-your-computer">3. Changes SentySurf makes to your computer</h2>
 
-<p>SentySurf only changes, removes or ends something when you click a button that clearly says so, such as Fix it, Update all, Remove or End it, or when you turn on live protection, which registers SentySurf to start when you sign in. Cleanup deletes junk files or moves files to the Recycle Bin or Trash, and AntiTrack removes tracker cookies or changes a Windows privacy setting, only when you choose them. There are three exceptions:</p>
+<p>SentySurf only changes, removes or ends something when you click a button that clearly says so, such as Fix it, Update all, Remove or End it, or when you turn on live protection, which registers SentySurf to start when you sign in. Cleanup deletes junk files or moves files to the Recycle Bin or Trash, and AntiTrack removes tracker cookies or changes a Windows privacy setting, only when you choose them. There are four exceptions:</p>
 
 <ul>
   <li>Automatic updates (on by default; Settings &gt; Install updates automatically): verified new versions of SentySurf are installed.</li>
   <li>Ransomware shield (on by default; Live protection &gt; Ransomware shield): two small hidden tripwire documents are placed in each of your main folders (Documents, Desktop, Pictures, Videos, Music, Downloads and any you add). If it sees files being encrypted, it pauses the app most likely doing it, which you can resume or end in one click. Tripwires never leave your computer, but if those folders are synced (for example by OneDrive or iCloud), the tripwires are synced with them like any other file. Turning the shield off removes them, and so does uninstalling on Windows. On a Mac or Linux, turn the shield off before removing the app.</li>
   <li>Monthly cleanup (off by default; Cleanup &gt; Clean up automatically once a month): temporary files, browser caches, crash reports and old logs are deleted once a month, and an alert says how much was freed.</li>
+  <li>Process start records (Windows, with live protection, which runs as administrator): SentySurf turns on Windows' own &quot;Process Creation&quot; auditing, including command lines, so commands that finish within a fraction of a second are still checked. Windows keeps these records in its Security log on this PC, under its usual size limits; SentySurf reads them as they arrive and sends nothing anywhere. Uninstalling SentySurf puts the setting back as it was.</li>
 </ul>
 
 <h2 id="what-leaves-your-computer">4. What leaves your computer</h2>
@@ -255,6 +256,7 @@
 <p><b>What changed on 2026-12-10:</b></p>
 
 <ul>
+  <li>Section 3 adds that live protection on Windows turns on Windows' process-creation records, so very short attack commands are caught, and that uninstalling restores the setting.</li>
   <li>Section 5 names the Canadian privacy laws SentySurf follows: PIPEDA and Alberta's PIPA. The new Terms of Service (sentysurf.com/terms) cover use of the app, including family mode only on devices you own or with the person's agreement.</li>
   <li>Sections 2, 3 and 4 add Cleanup and AntiTrack on Windows and Mac: what they read, the files and settings they change only when you choose, the optional monthly cleanup, and the tracker list download from GitHub. Section 12 adds Cleanup, AntiTrack and the password generator in the Android app.</li>
   <li>Section 12 adds SentySurf for Android: what it reads on the phone, and how its web shield, scam message protection and call protection work without sending your browsing, messages or calls anywhere.</li>
