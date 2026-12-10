@@ -19,15 +19,16 @@ MENUS = {
         ("/features#camera", "Camera and microphone", "See which apps are using them right now"),
         ("/features#scam-messages", "Scam texts and calls", "Warnings before you tap or pick up, on Android"),
         ("/features#passwords", "Leaked password check", "Find out if a password is in a data breach"),
+        ("/features#antitrack", "AntiTrack", "Stop advertisers following you between sites and apps"),
         ("/password", "Password generator", "Strong random passwords, made in your browser"),
         ("/check", "Browser check", "What your browser gives away, in seconds"),
         ("/features#privacy", "All privacy features", ""),
     ],
     "Performance": [
+        ("/features#cleanup", "Cleanup", "Free up space: junk, duplicates and apps you don't use"),
         ("/features#app-updates", "App updates", "See out-of-date apps and update them all at once"),
         ("/features#startup", "Startup programs", "What starts with your computer, and what's new"),
         ("/features#cpu", "Slowdowns and cryptominers", "Programs quietly using your processor"),
-        ("/features#backups", "Backup check", "Is anything actually backing up your files?"),
         ("/features#performance", "All performance features", ""),
     ],
 }

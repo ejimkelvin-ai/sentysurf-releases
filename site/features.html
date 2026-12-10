@@ -16,8 +16,8 @@
   <a class="brand" href="/"><img src="/logo.png" alt="" width="26" height="26">SentySurf</a>
   <nav class="nav-links" aria-label="Main">
     <details class="menu hide-sm"><summary>Security</summary><div class="menu-panel"><a href="/features#remote"><b>Remote-access alerts</b><span>Know the moment someone connects to your computer</span></a><a href="/features#ransomware"><b>Ransomware shield</b><span>Catches file-encrypting programs and pauses them</span></a><a href="/features#changes"><b>Change alerts</b><span>New startup programs, admin accounts and switched-off protection</span></a><a href="/features#app-scanner"><b>App scanner for Android</b><span>Stalkerware, fake apps and hidden apps</span></a><a href="/features#web-shield"><b>Web shield and Link Guard</b><span>Blocks known phishing and malware sites</span></a><a class="menu-all" href="/features#security">All security features</a></div></details>
-    <details class="menu hide-sm"><summary>Privacy</summary><div class="menu-panel"><a href="/features#camera"><b>Camera and microphone</b><span>See which apps are using them right now</span></a><a href="/features#scam-messages"><b>Scam texts and calls</b><span>Warnings before you tap or pick up, on Android</span></a><a href="/features#passwords"><b>Leaked password check</b><span>Find out if a password is in a data breach</span></a><a href="/password"><b>Password generator</b><span>Strong random passwords, made in your browser</span></a><a href="/check"><b>Browser check</b><span>What your browser gives away, in seconds</span></a><a class="menu-all" href="/features#privacy">All privacy features</a></div></details>
-    <details class="menu hide-sm"><summary>Performance</summary><div class="menu-panel"><a href="/features#app-updates"><b>App updates</b><span>See out-of-date apps and update them all at once</span></a><a href="/features#startup"><b>Startup programs</b><span>What starts with your computer, and what's new</span></a><a href="/features#cpu"><b>Slowdowns and cryptominers</b><span>Programs quietly using your processor</span></a><a href="/features#backups"><b>Backup check</b><span>Is anything actually backing up your files?</span></a><a class="menu-all" href="/features#performance">All performance features</a></div></details>
+    <details class="menu hide-sm"><summary>Privacy</summary><div class="menu-panel"><a href="/features#camera"><b>Camera and microphone</b><span>See which apps are using them right now</span></a><a href="/features#scam-messages"><b>Scam texts and calls</b><span>Warnings before you tap or pick up, on Android</span></a><a href="/features#passwords"><b>Leaked password check</b><span>Find out if a password is in a data breach</span></a><a href="/features#antitrack"><b>AntiTrack</b><span>Stop advertisers following you between sites and apps</span></a><a href="/password"><b>Password generator</b><span>Strong random passwords, made in your browser</span></a><a href="/check"><b>Browser check</b><span>What your browser gives away, in seconds</span></a><a class="menu-all" href="/features#privacy">All privacy features</a></div></details>
+    <details class="menu hide-sm"><summary>Performance</summary><div class="menu-panel"><a href="/features#cleanup"><b>Cleanup</b><span>Free up space: junk, duplicates and apps you don't use</span></a><a href="/features#app-updates"><b>App updates</b><span>See out-of-date apps and update them all at once</span></a><a href="/features#startup"><b>Startup programs</b><span>What starts with your computer, and what's new</span></a><a href="/features#cpu"><b>Slowdowns and cryptominers</b><span>Programs quietly using your processor</span></a><a class="menu-all" href="/features#performance">All performance features</a></div></details>
     <a href="/testing" class="hide-sm">Testing</a>
     <a href="/help" class="hide-sm">Help</a>
     <a href="/features" class="show-sm">Features</a>
@@ -69,9 +69,14 @@
           <p>Warns about scam wording and dangerous links in texts, WhatsApp, Telegram, Signal and email as they arrive. Rejects calls with faked caller ID, blocks numbers you choose and can silence unknown callers. Messages and numbers stay on your phone.</p></article>
         <article id="passwords"><h3>Leaked password check</h3><p class="where">Windows, Mac and Android</p>
           <p>Find out if a password appears in a known data breach. Only the first 5 characters of a scrambled version are sent to Have I Been Pwned; your password never leaves your device.</p></article>
-        <article id="generator"><h3>Password generator</h3><p class="where">Any browser</p>
+        <article id="generator"><h3>Password generator</h3><p class="where">Android and any browser</p>
           <p>Make a strong, random password or passphrase. It's created in your browser and never sent anywhere. <a href="/password">Open the generator</a></p></article>
-        <article id="trackers"><h3>Tracker blocking</h3><p class="where">Chrome, Edge and Firefox</p>
+        <article id="antitrack"><h3>AntiTrack</h3><p class="where">Windows, Mac and Android</p>
+          <p>Stops advertisers following you around. On Windows, one switch each for the advertising ID, activity history,
+            app tracking and more, all undoable. On computers, removes tracker cookies from your browsers while keeping you
+            signed in, and checks that third-party cookies are blocked. On Android, blocks tens of thousands of trackers in
+            every app and shows which apps can see your location.</p></article>
+        <article id="trackers"><h3>Tracker blocking in your browser</h3><p class="where">Chrome, Edge and Firefox</p>
           <p>Link Guard blocks common advertising and tracking scripts as well as phishing sites. <a href="/linkguard">About Link Guard</a></p></article>
         <article id="browser-check"><h3>Browser check</h3><p class="where">Any browser</p>
           <p>See in seconds whether your browser is up to date and what it gives away to every website. <a href="/check">Run the check</a></p></article>
@@ -85,6 +90,11 @@
       <h2>Performance</h2>
       <p class="fintro">The upkeep that keeps a computer quick and safe, without "cleaner" scare tactics.</p>
       <div class="fgrid">
+        <article id="cleanup"><h3>Cleanup</h3><p class="where">Windows, Mac and Android</p>
+          <p>Frees real space without scare tactics: temporary files, browser caches, crash reports, old installers and the
+            Recycle Bin on computers; exact duplicates and large files in folders you choose; apps you haven't opened in
+            months on Android. You tick what goes, duplicates go to the Recycle Bin or Trash first, and you can schedule a
+            monthly clean of temporary files on computers.</p></article>
         <article id="app-updates"><h3>App updates</h3><p class="where">Windows</p>
           <p>Lists the apps with updates waiting, and updates them all at once with Windows' own installer (winget). Out-of-date apps are the most common way in for attackers.</p></article>
         <article id="startup"><h3>Startup programs</h3><p class="where">Windows and Mac</p>
