@@ -36,4 +36,5 @@ jobs:
             gh release create threat-data --repo "$GITHUB_REPOSITORY" --prerelease --title "Android threat data" \
               --notes "Data for SentySurf for Android, rebuilt every 6 hours. Not an app release. Sources: Phishing.Database (MIT), Phishing Army (CC BY-NC 4.0, https://phishing.army), stalkerware indicators by Echap and the Coalition Against Stalkerware (CC BY 4.0, https://github.com/AssoEchap/stalkerware-indicators). Popular sites are removed using the Tranco list."
           fi
-          gh release upload threat-data out/domains.txt.gz out/apps.json out/meta.json --clobber --repo "$GITHUB_REPOSITORY"
+          files="out/domains.txt.gz out/apps.json out/meta.json"; [ -f out/trackers.txt.gz ] && files="$files out/trackers.txt.gz"
+          gh release upload threat-data $files --clobber --repo "$GITHUB_REPOSITORY"

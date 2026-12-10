@@ -24,6 +24,8 @@ FEEDS = {
     "Phishing.Database": "https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt",
     "Phishing Army": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
 }
+TRACKERS = "https://easylist.to/easylist/easyprivacy.txt"
+TRACKER_RX = re.compile(r"^\|\|([a-z0-9.-]+\.[a-z]{2,})\^(?:\$third-party)?$")
 STALKERWARE = "https://raw.githubusercontent.com/AssoEchap/stalkerware-indicators/master/ioc.yaml"
 TRANCO = "https://tranco-list.eu/top-1m.csv.zip"
 HOST_RE = re.compile(r"^(?=.{4,253}$)([a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?\.)+[a-z][a-z0-9-]{1,62}$")
@@ -114,6 +116,21 @@ def main():
         f.write("\n".join(sorted(domains)) + "\n")
     (OUT / "apps.json").write_text(json.dumps({"built": meta["built"], "packages": packages, "certs": certs},
                                               separators=(",", ":"), sort_keys=True))
+    # trackers for AntiTrack (domain-only EasyPrivacy rules; GPLv3 / CC BY-SA 3.0)
+    trackers = set()
+    try:
+        for line in fetch(TRACKERS).decode("utf-8", "replace").splitlines():
+            m = TRACKER_RX.match(line.strip().lower())
+            if m and not any(m.group(1) == n or m.group(1).endswith("." + n) for n in NEVER):
+                trackers.add(m.group(1))
+        meta["sources"]["EasyPrivacy"] = len(trackers)
+    except Exception as e:
+        meta["errors"]["EasyPrivacy"] = str(e)[:200]
+    if len(trackers) >= 1000:
+        with gzip.open(OUT / "trackers.txt.gz", "wt", encoding="utf-8", compresslevel=9) as f:
+            f.write("# SentySurf tracker domains (EasyPrivacy, https://easylist.to) " + meta["built"] + "\n")
+            f.write("\n".join(sorted(trackers)) + "\n")
+    meta["trackers"] = len(trackers)
     (OUT / "meta.json").write_text(json.dumps(meta, indent=1))
     print(json.dumps(meta, indent=1))
 
