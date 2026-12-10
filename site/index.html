@@ -49,7 +49,7 @@
         <a class="btn btn-primary btn-lg" href="#download" id="dl-main"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>Download free</span></a>
         <a class="btn btn-ghost" href="/features">See what's included</a>
       </div>
-      <p class="also" id="dl-also">Also available for <a href="#dl-windows">Windows</a>, <a href="#dl-mac">Mac</a> and <a href="#dl-android">Android</a>. iPhone coming soon.</p>
+      <p class="also" id="dl-also">Also available for <a href="#dl-windows">Windows</a>, <a href="#dl-mac">Mac</a> and <a href="#dl-android">Android</a>. iOS coming soon.</p>
       <p class="os">Free. No account. <span data-dl-meta>Every update is checked against its published checksum.</span></p>
     </div>
     <figure class="hero-shot">
@@ -306,7 +306,7 @@
         </ul>
       </article>
       <article class="platform soon" data-os="ios" id="dl-ios">
-        <h3>iPhone and iPad</h3>
+        <h3>iOS</h3>
         <p class="req">Coming to the App Store</p>
         <span class="btn btn-ghost is-disabled" aria-disabled="true">Coming soon</span>
         <ul class="alt">
@@ -386,11 +386,11 @@
       main.querySelector("span").textContent = `Download free for ${names[os]}`;
       main.dataset.os = os;
       const others = Object.keys(names).filter(k => k !== os).map(k => `<a href="#dl-${k}">${names[k]}</a>`);
-      document.getElementById("dl-also").innerHTML = `Also available for ${others.join(" and ")}. iPhone coming soon.`;
+      document.getElementById("dl-also").innerHTML = `Also available for ${others.join(" and ")}. iOS coming soon.`;
     }
     if (os === "ios") {
       main.querySelector("span").textContent = "See all downloads";
-      document.getElementById("dl-also").textContent = "SentySurf for iPhone is coming to the App Store. It's ready now for Windows, Mac and Android.";
+      document.getElementById("dl-also").textContent = "SentySurf for iOS is coming to the App Store. It's ready now for Windows, Mac and Android.";
     }
   }
   // "Almost done" steps after a download starts
