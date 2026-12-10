@@ -18,7 +18,7 @@
 <link rel="preload" as="image" type="image/webp" imagesrcset="/img/ui-dashboard-1200.webp 1200w, /img/ui-dashboard-1800.webp 1800w, /img/ui-dashboard-2600.webp 2600w" imagesizes="(max-width: 900px) 92vw, 60vw">
 <link rel="stylesheet" href="/style.css?v=18">
 <link rel="canonical" href="https://sentysurf.com/">
-<script src="/site.js?v=1" defer></script>
+<script src="/site.js?v=2" defer></script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -127,10 +127,69 @@
   </div>
 </section>
 
+<section id="why" class="why">
+  <div class="wrap">
+    <h2 class="h2 why-h">Why choose SentySurf?</h2>
+    <div class="why-tabs" role="tablist" aria-label="Why choose SentySurf">
+      <button role="tab" id="why-t1" aria-controls="why-p1" aria-selected="true">Protection</button>
+      <button role="tab" id="why-t2" aria-controls="why-p2" aria-selected="false" tabindex="-1">Performance</button>
+      <button role="tab" id="why-t3" aria-controls="why-p3" aria-selected="false" tabindex="-1">Easy to use</button>
+    </div>
+
+    <div class="why-panel" role="tabpanel" id="why-p1" aria-labelledby="why-t1">
+      <div class="why-text">
+        <h3>Protection that tells you what's going on</h3>
+        <p>SentySurf watches for the attacks that actually hit people, and says in plain words what happened and what to do.</p>
+        <ul class="why-list">
+          <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Catch remote-control scams</b> the moment AnyDesk, TeamViewer or Quick Assist connects, with who and when.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Stop ransomware</b> by pausing any program that starts encrypting your files, before it spreads.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Block scams on your phone:</b> dangerous sites in every app, scam texts and calls with faked caller ID.</span></li>
+        </ul>
+      </div>
+      <div class="why-art" aria-hidden="true">
+        <div class="laptop"><div class="lt-screen"><picture><source type="image/webp" srcset="/img/ui-dashboard-1200.webp 1200w, /img/ui-dashboard-1800.webp 1800w" sizes="(max-width: 900px) 80vw, 40vw"><img src="/img/ui-dashboard-1800.jpg" alt="" width="2600" height="1650" loading="lazy" decoding="async"></picture></div><div class="lt-base"></div></div>
+        <div class="phone sm"><div class="ph-screen"><p class="ph-h">Protect</p><div class="ph-card"><p class="ph-t">Web shield</p><p class="ph-on">On: 14 sites blocked</p><span class="ph-sw on"></span></div><div class="ph-card hi"><p class="ph-t">Scam message in Messages</p><p class="ph-d">Links to a known phishing site. Don't tap the link.</p></div><div class="ph-card"><p class="ph-t">Scam call protection</p><p class="ph-on">On: 2 calls stopped</p><span class="ph-sw on"></span></div><div class="ph-tabs"><span>Home</span><span>Issues</span><span class="cur">Protect</span><span>Apps</span><span>Family</span></div></div></div>
+      </div>
+    </div>
+
+    <div class="why-panel" role="tabpanel" id="why-p2" aria-labelledby="why-t2" hidden>
+      <div class="why-text">
+        <h3>Keeps things running smoothly</h3>
+        <p>Real upkeep with real numbers. No scare tactics, and nothing deleted until you tick it.</p>
+        <ul class="why-list">
+          <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Free up space safely:</b> temporary files, caches, old installers and exact duplicates, with duplicates sent to the Recycle Bin first.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Update apps in one click</b> on Windows, because out-of-date apps are the most common way in.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Spot slowdowns</b>: programs quietly using your processor, startup clutter and apps you haven't opened in months.</span></li>
+        </ul>
+      </div>
+      <div class="why-art" aria-hidden="true">
+        <div class="laptop"><div class="lt-screen"><div class="mock-app"><p class="mk-h">Cleanup</p><p class="mk-sub">2.4 GB can be cleaned.</p><div class="mk-row"><span class="mk-box on"></span><span><b>Temporary files</b> 1.1 GB<br><i>Left behind by installers and programs</i></span></div><div class="mk-row"><span class="mk-box on"></span><span><b>Browser caches</b> 860 MB<br><i>Pages and images your browsers will download again</i></span></div><div class="mk-row"><span class="mk-box on"></span><span><b>Old installers in Downloads</b> 412 MB<br><i>Setup files over a month old</i></span></div><div class="mk-row"><span class="mk-box"></span><span><b>Recycle Bin</b> 96 MB<br><i>Files you've already deleted</i></span></div><span class="mk-btn">Clean selected</span></div></div><div class="lt-base"></div></div>
+        <div class="phone sm"><div class="ph-screen"><p class="ph-h">Cleanup</p><div class="ph-card"><p class="ph-t">Storage</p><p class="ph-d">38 GB free of 256 GB</p><span class="ph-bar"><i></i></span></div><div class="ph-card"><p class="ph-t">Duplicates</p><p class="ph-d">12 sets, 1.3 GB in extra copies</p></div><div class="ph-card"><p class="ph-t">Apps you don't use</p><p class="ph-d">6 apps, 2.1 GB</p></div><div class="ph-tabs"><span class="cur">Home</span><span>Issues</span><span>Protect</span><span>Apps</span><span>Family</span></div></div></div>
+      </div>
+    </div>
+
+    <div class="why-panel" role="tabpanel" id="why-p3" aria-labelledby="why-t3" hidden>
+      <div class="why-text">
+        <h3>Made for people, not IT departments</h3>
+        <p>One score, plain words and a button that fixes it. Set up in a minute, with no account to create.</p>
+        <ul class="why-list">
+          <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Every warning explains itself:</b> what happened, why it matters, and Fix it or Mark as OK.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Look after your family</b> from your own computer or phone, encrypted end to end with one code.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>No account, no ads, no tracking</b>, on Windows, Mac and Android.</span></li>
+        </ul>
+      </div>
+      <div class="why-art" aria-hidden="true">
+        <div class="laptop"><div class="lt-screen"><picture><source type="image/webp" srcset="/img/ui-family-1200.webp 1200w, /img/ui-family-1800.webp 1800w" sizes="(max-width: 900px) 80vw, 40vw"><img src="/img/ui-family-1800.jpg" alt="" width="1200" height="721" loading="lazy" decoding="async"></picture></div><div class="lt-base"></div></div>
+        <div class="phone sm"><div class="ph-screen"><p class="ph-h">SentySurf</p><div class="ph-card ok"><p class="ph-t">You're protected</p><p class="ph-d">No issues need your attention.</p><span class="ph-score">92</span></div><div class="ph-grid"><span>Web shield<i>Active</i></span><span>AntiTrack<i>Active</i></span><span>Cleanup<i>Free up space</i></span><span>Family<i>3 devices</i></span></div><div class="ph-tabs"><span class="cur">Home</span><span>Issues</span><span>Protect</span><span>Apps</span><span>Family</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="statement">
   <div class="wrap">
-    <p class="big">We ran 20 common attack techniques against SentySurf on Windows. It caught 16.</p>
-    <p class="proof-link">Harmless stand-ins for real attacks, mapped to MITRE ATT&amp;CK. <a href="/testing">See every result, including the four it missed</a></p>
+    <p class="big">We ran 20 common attack techniques against SentySurf on Windows. It caught 19.</p>
+    <p class="proof-link">Harmless stand-ins for real attacks, mapped to MITRE ATT&amp;CK. <a href="/testing">See every result, including the one it missed</a></p>
   </div>
 </section>
 

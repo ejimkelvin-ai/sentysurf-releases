@@ -1,7 +1,7 @@
 {
  "date": "2026-12-10",
  "platform": "Windows Server (GitHub Actions windows-latest)",
- "detected": 16,
+ "detected": 19,
  "total": 20,
  "results": [
   {
@@ -20,7 +20,7 @@
    "detected": true,
    "alert": "PowerShell downloaded and ran code from the internet",
    "severity": "HIGH",
-   "seconds": 3
+   "seconds": 2
   },
   {
    "id": "certutil-download",
@@ -35,10 +35,10 @@
    "id": "certutil-decode",
    "technique": "T1140",
    "test": "certutil unpacking an encoded file",
-   "detected": false,
-   "alert": "",
-   "severity": "",
-   "seconds": null
+   "detected": true,
+   "alert": "certutil was used to unpack a hidden file",
+   "severity": "INFO",
+   "seconds": 8
   },
   {
    "id": "bitsadmin",
@@ -65,7 +65,7 @@
    "detected": true,
    "alert": "rundll32 loaded code from a user folder or the internet",
    "severity": "HIGH",
-   "seconds": 2
+   "seconds": 1
   },
   {
    "id": "regsvr32-remote",
@@ -74,7 +74,7 @@
    "detected": true,
    "alert": "regsvr32 ran a script from the internet",
    "severity": "HIGH",
-   "seconds": -1
+   "seconds": 4
   },
   {
    "id": "script-from-downloads",
@@ -98,19 +98,19 @@
    "id": "sam-save",
    "technique": "T1003.002",
    "test": "Copying the SYSTEM registry hive",
-   "detected": false,
-   "alert": "",
-   "severity": "",
-   "seconds": null
+   "detected": true,
+   "alert": "Windows' password database (SAM) is being copied",
+   "severity": "HIGH",
+   "seconds": 4
   },
   {
    "id": "shadow-delete",
    "technique": "T1490",
    "test": "Deleting Windows' shadow copies",
-   "detected": false,
-   "alert": "",
-   "severity": "",
-   "seconds": null
+   "detected": true,
+   "alert": "Something is deleting Windows' backup copies",
+   "severity": "HIGH",
+   "seconds": 2
   },
   {
    "id": "account-add",
@@ -119,7 +119,7 @@
    "detected": true,
    "alert": "A command is adding a Windows account",
    "severity": "INFO",
-   "seconds": 0
+   "seconds": 8
   },
   {
    "id": "log-clear",
@@ -128,7 +128,7 @@
    "detected": true,
    "alert": "The Windows PowerShell event log was cleared",
    "severity": "HIGH",
-   "seconds": 33
+   "seconds": 35
   },
   {
    "id": "service-temp",
@@ -137,7 +137,7 @@
    "detected": true,
    "alert": "New Windows service installed: SSTestSvc",
    "severity": "HIGH",
-   "seconds": 31
+   "seconds": 33
   },
   {
    "id": "task-powershell",
@@ -146,7 +146,7 @@
    "detected": true,
    "alert": "New scheduled task: \\SSTestTask",
    "severity": "HIGH",
-   "seconds": 29
+   "seconds": 31
   },
   {
    "id": "defender-off",
@@ -164,7 +164,7 @@
    "detected": true,
    "alert": "ss_reader.exe is reading your browser's saved passwords or cookies",
    "severity": "HIGH",
-   "seconds": 18
+   "seconds": 19
   },
   {
    "id": "kill-protection",
@@ -173,7 +173,7 @@
    "detected": true,
    "alert": "Live protection was stopped unexpectedly and has restarted",
    "severity": "MEDIUM",
-   "seconds": 26
+   "seconds": 28
   },
   {
    "id": "edit-alert-log",
@@ -197,5 +197,5 @@
    "why": "Windows test machine"
   }
  ],
- "version": "2.29.1"
+ "version": "2.29.3"
 }

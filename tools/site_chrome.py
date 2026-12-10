@@ -64,7 +64,7 @@ FOOTER = """<footer><div class="wrap">
   <div><h4>Trust</h4><ul><li><a href="/testing">Detection testing</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/help#checksum">Verify a download</a></li><li><a href="https://github.com/ejimkelvin-ai/sentysurf-releases/releases">All releases</a></li></ul></div>
 </div></footer>"""
 
-SCRIPT = '<script src="/site.js?v=1" defer></script>'
+SCRIPT = '<script src="/site.js?v=2" defer></script>'
 
 for page in sorted(SITE.glob("*.html")):
     s = page.read_text(encoding="utf-8")

@@ -9,7 +9,7 @@
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v=18">
 <link rel="canonical" href="https://sentysurf.com/testing">
-<script src="/site.js?v=1" defer></script>
+<script src="/site.js?v=2" defer></script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -27,9 +27,9 @@
 
 <main class="prose wide-table">
   <h1>Detection testing</h1>
-  <p class="meta">Last run 2026-12-10 · SentySurf 2.29.1 · Windows</p>
+  <p class="meta">Last run 2026-12-10 · SentySurf 2.29.3 · Windows</p>
   <p class="lede">We ran 20 common attack techniques against SentySurf's live protection and recorded what it
-    caught. It caught <b>16 of 20</b>. Every result is below, including the misses.</p>
+    caught. It caught <b>19 of 20</b>. Every result is below, including the misses.</p>
 
   <h2 id="method">How we test</h2>
   <p>The techniques come from <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a>, the public catalogue of what
@@ -49,15 +49,15 @@
         <tr><td><a href="https://attack.mitre.org/techniques/T1027/">T1027</a>, <a href="https://attack.mitre.org/techniques/T1059/001/">T1059.001</a></td><td>Hidden PowerShell running an encoded command</td><td><span class="pill ok">Caught</span></td><td>Hidden PowerShell is running a disguised command <span class="mute">(High, 3 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1059/001/">T1059.001</a>, <a href="https://attack.mitre.org/techniques/T1105/">T1105</a></td><td>PowerShell downloading a script and running it in memory</td><td><span class="pill ok">Caught</span></td><td>PowerShell downloaded and ran code from the internet <span class="mute">(High, 2 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1105/">T1105</a></td><td>certutil used to download a file</td><td><span class="pill ok">Caught</span></td><td>certutil was used to download a file <span class="mute">(High, 2 s)</span></td></tr>
-    <tr><td><a href="https://attack.mitre.org/techniques/T1140/">T1140</a></td><td>certutil unpacking an encoded file</td><td><span class="pill miss">Missed</span></td><td>The command finished in under a fifth of a second, before SentySurf&#x27;s next look at new programs. Caught in some runs, missed in others.</td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1140/">T1140</a></td><td>certutil unpacking an encoded file</td><td><span class="pill ok">Caught</span></td><td>certutil was used to unpack a hidden file <span class="mute">(Info, 8 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1197/">T1197</a></td><td>bitsadmin background download</td><td><span class="pill ok">Caught</span></td><td>bitsadmin was used to download or run a file <span class="mute">(High, 5 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1218/005/">T1218.005</a></td><td>mshta running script code</td><td><span class="pill ok">Caught</span></td><td>mshta ran a script from the internet or a download folder <span class="mute">(High, 2 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1218/011/">T1218.011</a></td><td>rundll32 loading a library from Temp</td><td><span class="pill ok">Caught</span></td><td>rundll32 loaded code from a user folder or the internet <span class="mute">(High, 0 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1218/010/">T1218.010</a></td><td>regsvr32 &#x27;Squiblydoo&#x27; remote scriptlet</td><td><span class="pill ok">Caught</span></td><td>regsvr32 ran a script from the internet <span class="mute">(High, 3 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1059/005/">T1059.005</a></td><td>A .vbs script opened from Downloads</td><td><span class="pill ok">Caught</span></td><td>A script file from a download or user folder is running <span class="mute">(High, 1 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1003/001/">T1003.001</a></td><td>comsvcs.dll MiniDump of a process (fake PID)</td><td><span class="pill ok">Caught</span></td><td>Something is copying Windows&#x27; password memory (LSASS) <span class="mute">(High, 0 s)</span></td></tr>
-    <tr><td><a href="https://attack.mitre.org/techniques/T1003/002/">T1003.002</a></td><td>Copying the SYSTEM registry hive</td><td><span class="pill miss">Missed</span></td><td>Finished too quickly in this run. The same test was caught in an earlier run.</td></tr>
-    <tr><td><a href="https://attack.mitre.org/techniques/T1490/">T1490</a></td><td>Deleting Windows&#x27; shadow copies</td><td><span class="pill miss">Missed</span></td><td>The command finished before SentySurf&#x27;s next look at new programs. It was caught in the previous run (High, 1 s), so this one depends on timing.</td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1003/002/">T1003.002</a></td><td>Copying the SYSTEM registry hive</td><td><span class="pill ok">Caught</span></td><td>Windows&#x27; password database (SAM) is being copied <span class="mute">(High, 4 s)</span></td></tr>
+    <tr><td><a href="https://attack.mitre.org/techniques/T1490/">T1490</a></td><td>Deleting Windows&#x27; shadow copies</td><td><span class="pill ok">Caught</span></td><td>Something is deleting Windows&#x27; backup copies <span class="mute">(High, 2 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1136/001/">T1136.001</a></td><td>Creating a local Windows account</td><td><span class="pill ok">Caught</span></td><td>New Windows account created: sstest <span class="mute">(Medium, 35 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1070/001/">T1070.001</a></td><td>Clearing a Windows event log</td><td><span class="pill ok">Caught</span></td><td>The Windows PowerShell event log was cleared <span class="mute">(High, 33 s)</span></td></tr>
     <tr><td><a href="https://attack.mitre.org/techniques/T1543/003/">T1543.003</a></td><td>Installing a service that runs from Temp</td><td><span class="pill ok">Caught</span></td><td>New Windows service installed: SSTestSvc <span class="mute">(High, 31 s)</span></td></tr>
