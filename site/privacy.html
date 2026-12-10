@@ -20,7 +20,7 @@
 <main class="prose privacy" id="main">
   <h1>Privacy statement</h1>
   <p class="meta">Effective <time datetime="2026-12-10">December 10, 2026</time> · Version 2026-12-10 · <a href="#changes-to-this-statement">What changed</a></p>
-  <p class="lede">This statement applies to the SentySurf app (version 2.28.0 and later) on Windows, macOS and Linux, and to the website sentysurf.com. It replaces the statement dated 2026-12-09; <a href="#changes-to-this-statement">section 13</a> lists what changed. The same statement is in the app under <b>Privacy</b>.</p>
+  <p class="lede">This statement applies to the SentySurf app (version 2.28.0 and later) on Windows, macOS and Linux, to SentySurf for Android (a test version, described in section 12), and to the website sentysurf.com. It replaces the statement dated 2026-12-09; <a href="#changes-to-this-statement">section 13</a> lists what changed. The same statement is in the app under <b>Privacy</b>.</p>
 
 
 
@@ -31,6 +31,7 @@
   <li>SentySurf is a security monitor that runs on your computer. Its checks run on the computer and their results stay there.</li>
   <li>There is no account, no advertising, no analytics and no usage tracking. You never have to give us personal information to use SentySurf. We do not sell or share your personal information, and we never see the contents of your files, emails, messages or browsing.</li>
   <li>A few features use the internet: update checks (GitHub), the password check if you use it (Have I Been Pwned), app update lists on Windows (Microsoft winget) and, if you set it up, family mode. Family summaries are encrypted on your computer before they are sent, so the relays cannot read them.</li>
+  <li>SentySurf for Android checks the phone on the phone. Its optional web shield, scam message protection and call protection also work entirely on the phone: the sites you visit, your messages and your calls are never sent to us or anyone else.</li>
   <li>Everything SentySurf keeps is in one folder on your computer that you can open, clear or delete. Optional features can be turned off at any time.</li>
   <li>Questions and requests: <a href="mailto:support@sentysurf.com">support@sentysurf.com</a>.</li>
 </ul>
@@ -50,7 +51,7 @@
   <li><a href="#how-we-protect-it">How we protect it</a></li>
   <li><a href="#your-rights-and-choices">Your rights and choices</a></li>
   <li><a href="#children">Children</a></li>
-  <li><a href="#the-website-and-browser-check">The website, browser check and Link Guard</a></li>
+  <li><a href="#the-website-and-browser-check">The website, browser check, Link Guard and the Android app</a></li>
   <li><a href="#changes-to-this-statement">Changes to this statement</a></li>
   <li><a href="#accessibility-and-contact">Accessibility and contact</a></li>
 </ol>
@@ -208,13 +209,26 @@
 
 <p>SentySurf is not directed at children under 13, or under the age of digital consent where you live, and we do not knowingly collect personal information from children. A parent or guardian may set up family mode on a computer a child uses. The summary describes the computer's security, not the child, but it does include the device name, so choose a name that does not include a child's full name. If you think a child has sent us personal information, contact us and we will delete it.</p>
 
-<h2 id="the-website-and-browser-check">12. The website, browser check and Link Guard</h2>
+<h2 id="the-website-and-browser-check">12. The website, browser check, Link Guard and the Android app</h2>
 
 <p>sentysurf.com sets no cookies and uses no analytics, advertising or tracking scripts; fonts and images are served from the site itself. The site is delivered through Cloudflare, which processes each request, including your IP address, to deliver and protect the site. Download buttons take you to the release files on GitHub, where GitHub's privacy statement applies.</p>
 
 <p>The browser check (<a href="/check">sentysurf.com/check</a>) runs entirely in your browser. It reads details any website can read (browser version, language, screen size and so on) and shows them to you; it does not send them anywhere, store them or set cookies. The only request it makes is for a small file listing current browser versions.</p>
 
 <p>The SentySurf Link Guard browser extension checks each page you open inside your browser, against a list of known phishing sites stored in the browser and against look-alike rules for well-known brands. The addresses you visit are never sent anywhere, to us or anyone else. About every 6 hours it downloads the latest phishing and tracker lists from GitHub (<code>raw.githubusercontent.com</code>), which sees your IP address, under GitHub's privacy statement. Tracker blocking is applied by the browser from that list; Link Guard doesn't see or record the requests it blocks. It stores the lists, its settings, a count of pages it has blocked, and the sites you chose to open anyway (only until you close the browser), all in your browser.</p>
+
+
+<h3 id="android">SentySurf for Android</h3>
+
+<p>SentySurf for Android is currently a test version, installed from our GitHub releases. Its checks run on the phone. To check the phone it reads: security settings (screen lock, encryption, security patch level, developer and debugging options, Wi-Fi security); and, for every installed app, its name, where it was installed from, its signing certificate, the permissions it has been granted, and whether it has Accessibility access, notification access or device administrator rights. It compares apps against a public list of known stalkerware and against warning signs of fake and banking-trojan apps. This list of apps never leaves the phone; if you join family mode, the summary includes only the score, counts and alert titles, as on a computer.</p>
+
+<p><b>Web shield</b> (off until you turn it on) uses Android's VPN feature, but the VPN stays on the phone. Only domain-name lookups (the "where is this site?" question apps ask before connecting) pass through it. Each name is checked against a list of known phishing, malware and stalkerware sites stored on the phone. Lookups for listed sites are refused; all others are passed unchanged to the DNS server of the network you're on (or to Cloudflare's 1.1.1.1 if the phone doesn't report one), exactly as they would be without the shield. Nothing about your browsing is sent to us. The phone keeps a count of blocked sites and the names of the last 30, so you can see them.</p>
+
+<p><b>Scam message protection</b> (only if you give SentySurf notification access) reads the text of new message and email notifications as they arrive, checks it on the phone for scam wording and dangerous links, and shows a warning if needed. Message text is held in memory only while it's checked; it is never stored or sent anywhere. SentySurf keeps only a count of warnings.</p>
+
+<p><b>Scam call protection</b> (Android 10 and later, only if you choose SentySurf as your call screening app) receives the number of incoming calls from numbers that aren't in your contacts, and Android's verdict on whether the caller ID is genuine. It uses them to reject numbers you've blocked or calls with faked caller ID, to silence unknown callers if you ask, and to warn you. The numbers you block are stored on the phone; no number is sent anywhere.</p>
+
+<p>About every 6 hours the app downloads the lists of dangerous sites and known stalkerware from GitHub (<code>github.com</code> and <code>objects.githubusercontent.com</code>), which sees your IP address, under GitHub's privacy statement. The password check and family mode work as described in section 4. Everything the app keeps is in its private storage on the phone, is excluded from Android backups, and is deleted when you uninstall it.</p>
 
 <h2 id="changes-to-this-statement">13. Changes to this statement</h2>
 
@@ -223,6 +237,8 @@
 <p><b>What changed on 2026-12-10:</b></p>
 
 <ul>
+  <li>Section 12 adds SentySurf for Android: what it reads on the phone, and how its web shield, scam message protection and call protection work without sending your browsing, messages or calls anywhere.</li>
+  <li>Section 1: removed the placeholder for operator details.</li>
   <li>Sections 2 and 12: Protection tools (Defender scans and quarantine, internet blocking, recovery points) and Link Guard's tracker list. Nothing new leaves your computer.</li>
 </ul>
 
