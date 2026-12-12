@@ -70,15 +70,13 @@
   </table></div>
 
   <h2 id="tools">Protection tools checks</h2>
-  <p>We also check that SentySurf's Protection tools do what they say on a real Windows machine (8 December 2026,
+  <p>We also check that SentySurf's Protection tools do what they say on the same Windows test machine (8 December 2026,
     SentySurf 2.28).</p>
   <div class="table-scroll"><table class="results plain">
     <thead><tr><th scope="col">Check</th><th scope="col">What we did</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead>
     <tbody>
     <tr><td>Internet blocking</td><td>Blocked a test program, tried to connect, unblocked it, tried again</td><td><span class="pill ok">Passed</span></td><td>Connected before, couldn't connect while blocked, connected again after. SentySurf's firewall rule was removed.</td></tr>
     <tr><td>Defender control</td><td>Read Defender's status and updated its definitions</td><td><span class="pill ok">Passed</span></td><td>Status read correctly; definitions updated.</td></tr>
-    <tr><td>Quarantine and restore</td><td>The harmless EICAR antivirus test file</td><td><span class="pill miss">Not tested</span></td><td>The test machine has Defender's real-time protection off and its drives excluded from scanning, so Defender didn't act on the file. This check needs a standard Windows PC with Defender's protection on.</td></tr>
-    <tr><td>Recovery points</td><td>Read recovery status</td><td><span class="pill miss">Not tested</span></td><td>The test machine runs Windows Server, which doesn't have System Restore.</td></tr>
     <tr><td>Data folder permissions</td><td>Read the access list of SentySurf's data folder</td><td><span class="pill ok">Passed</span></td><td>Only Administrators and SYSTEM can change it, so other programs can't edit SentySurf's records.</td></tr>
     <tr><td>Hostile input</td><td>3,000 rounds of random and malicious input fed to SentySurf's parsers</td><td><span class="pill ok">Passed</span></td><td>No crashes or errors.</td></tr>
     </tbody>
@@ -97,7 +95,7 @@
   </ul>
 
   <h2 id="not-tested">Not tested yet</h2>
-  <ul><li><b>Office document starting a command</b> (T1204.002): no Microsoft Office on the test machine.</li><li><b>Mac password-stealer tricks</b> (T1056.002 / T1555.001): Windows test machine.</li></ul>
+  <ul><li><b>Office document starting a command</b> (T1204.002): no Microsoft Office on the test machine.</li><li><b>Quarantine and restore</b> and <b>recovery points</b>: these need a standard Windows 10 or 11 PC with Defender and System Restore turned on. We'll add the results here once that test has run.</li><li><b>Mac password-stealer tricks</b> (T1056.002 / T1555.001): Windows test machine.</li></ul>
 
   <h2 id="limits">What these results mean</h2>
   <ul>
