@@ -352,6 +352,7 @@
         <a class="btn btn-primary" href="https://github.com/ejimkelvin-ai/sentysurf-releases/releases/latest/download/SentySurf-macOS-AppleSilicon.dmg" data-arch="arm64"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>Apple silicon</span></a>
         <ul class="alt">
           <li><a href="https://github.com/ejimkelvin-ai/sentysurf-releases/releases/latest/download/SentySurf-macOS-Intel.dmg" data-arch="x64">Intel Mac</a></li>
+          <li class="hint">Which one? Apple menu &gt; About This Mac. “Chip: Apple M…” is Apple silicon; “Processor: Intel” is Intel.</li>
           <li><a href="/help#mac">First launch on a Mac</a></li>
         </ul>
       </article>
@@ -434,13 +435,27 @@
   if (card) {
     card.classList.add("current");
     let link = card.querySelector(".btn-primary");
-    // Windows on ARM gets the ARM build; Macs default to Apple silicon (Intel is one click away)
-    if (link && arch && os === "windows") {
+    // Safari and Firefox don't share the chip; the graphics chip's name tells Apple silicon from Intel where shown
+    if (os === "mac" && !arch) {
+      try {
+        const gl = document.createElement("canvas").getContext("webgl");
+        const ext = gl && gl.getExtension("WEBGL_debug_renderer_info");
+        const r = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "";
+        if (/Apple M\d/i.test(r)) arch = "arm64";
+        else if (/Intel|AMD|Radeon|NVIDIA|GeForce/i.test(r)) arch = "x64";
+      } catch (e) {}
+    }
+    // Pick the build for this chip. A Mac whose chip can't be told gets the choice, not a guess.
+    if (link && arch && (os === "windows" || os === "mac")) {
       const alt = card.querySelector(`[data-arch="${arch}"]`);
       if (alt && alt !== link) { const t = link.href; link.href = alt.href; alt.href = t;
         const ls = link.querySelector("span"), at = alt.textContent; alt.textContent = ls.textContent; ls.textContent = at; }
     }
-    if (link && names[os]) {
+    if (os === "mac" && !arch) {
+      main.href = "#dl-mac";
+      main.querySelector("span").textContent = "Download free for Mac";
+      document.getElementById("dl-also").innerHTML = "Choose Apple silicon or Intel below. Not sure? Apple menu &gt; About This Mac: \u201cChip: Apple M\u2026\u201d means Apple silicon, \u201cProcessor: Intel\u201d means Intel.";
+    } else if (link && names[os]) {
       main.href = link.href;
       main.querySelector("span").textContent = `Download free for ${names[os]}`;
       main.dataset.os = os;
