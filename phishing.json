@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-19 05:22 UTC",
+  "count": 387242,
+  "sha256": "e059864e35b9d66de545110d67b921d590111f37af54866cbff446e188d74ba2",
+  "record_bytes": 8,
+  "source": "Phishing.Database (https://github.com/Phishing-Database/Phishing.Database), MIT licence",
+  "excluded": "top 20000 Tranco sites and shared hosting platforms",
+  "trackers_sha256": "a4795fe796339a492dd0f3be64cb8623733fd5eeb651363583d42c7b221a6456",
+  "trackers_count": 47474
+}
